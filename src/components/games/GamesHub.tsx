@@ -5,7 +5,7 @@ import PandaDash from "./PandaDash";
 import ChinaFarm from "./ChinaFarm";
 
 type TabKey = "panda" | "farm";
-type SwState = "idle" | "ready" | "unsupported" | "error";
+type SwState = "idle" | "ready" | "error" | "incomplete" | "unsupported";
 
 /** 지금 페이지가 이미 불러온 스크립트·스타일을 모아 서비스 워커에 캐시시킨다. */
 function collectResources(): string[] {
@@ -50,7 +50,7 @@ function collectResources(): string[] {
   return [...urls].slice(0, 150);
 }
 
-/** 브라우저 캐시에 /games 문서가 들어있는지 확인 (오프라인 준비 완료 판단용) */
+/** 브라우저 캐시에 /games 문서와 핵심 스크립트가 들어있는지 확인 (오프라인 준비 완료 판단용) */
 async function hasOfflinePage(): Promise<boolean> {
   if (typeof window === "undefined" || !("caches" in window)) return false;
   try {
@@ -59,7 +59,17 @@ async function hasOfflinePage(): Promise<boolean> {
       if (!name.startsWith("china-poten-")) continue;
       const cache = await caches.open(name);
       const hit = await cache.match("/games");
-      if (hit) return true;
+      if (!hit) continue;
+      const keys = await cache.keys();
+      const assets = keys.filter((request) => {
+        try {
+          return new URL(request.url).pathname.startsWith("/_next/static/");
+        } catch {
+          return false;
+        }
+      }).length;
+      // 문서만 있고 스크립트가 없으면 오프라인에서 게임이 동작하지 않는다.
+      if (assets >= 4) return true;
     }
   } catch {
     /* 캐시 API를 쓸 수 없으면 미준비로 본다 */
@@ -111,15 +121,17 @@ export default function GamesHub() {
     let cancelled = false;
     const after = (ms: number) => new Promise<null>((resolve) => window.setTimeout(() => resolve(null), ms));
 
-    // 캐시에 /games 문서가 들어설 때까지 잠시 확인한다 (메시지가 오지 않아도 상태를 정확히 표시).
+    // 캐시에 /games 문서와 스크립트가 실제로 들어설 때까지 확인한다.
     const watchCache = async () => {
-      for (let i = 0; i < 12 && !cancelled; i += 1) {
+      for (let i = 0; i < 30 && !cancelled; i += 1) {
         if (await hasOfflinePage()) {
           if (!cancelled) setCached(true);
           return;
         }
         await new Promise((resolve) => window.setTimeout(resolve, 700));
       }
+      // 20초이 지나도 자산이 다 캐시되지 않았다면 상태를 솔직히 알린다.
+      if (!cancelled) setSwState("incomplete");
     };
 
     const pushCache = async (registration: ServiceWorkerRegistration | null) => {
@@ -153,6 +165,10 @@ export default function GamesHub() {
         }
         setSwState("ready");
         await pushCache(registration);
+        // 새 서비스 워커가 제어권을 잡은 뒤 한 번 더 목록을 보낸다.
+        window.setTimeout(() => {
+          if (!cancelled) void pushCache(registration);
+        }, 2500);
         void watchCache();
       } catch {
         if (!cancelled) setSwState("error");
@@ -187,26 +203,32 @@ export default function GamesHub() {
           "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-3 py-2 text-[11.5px] font-semibold",
           swState === "ready" && cached
             ? "border-[#c8e6d0] bg-[#eefaf0] text-[#25663a] dark:border-[#2c4a35] dark:bg-[#16241a] dark:text-[#9fe0b2]"
-            : swState === "error" || swState === "unsupported"
+            : swState === "error" || swState === "unsupported" || swState === "incomplete"
               ? "border-[#f0d7c0] bg-[#fff8ef] text-[#a8621b] dark:border-[#4a3a26] dark:bg-[#241d14] dark:text-[#f0c48a]"
               : "border-[#e4e7eb] bg-white text-[#6b7482] dark:border-[#252b33] dark:bg-[#171b21] dark:text-[#9aa5b2]",
         ].join(" ")}
       >
         <span aria-hidden>
-          {swState === "ready" && cached ? "📶" : swState === "error" || swState === "unsupported" ? "⚠️" : "⏳"}
+          {swState === "ready" && cached
+            ? "📶"
+            : swState === "error" || swState === "unsupported" || swState === "incomplete"
+              ? "⚠️"
+              : "⏳"}
         </span>
         <span className="flex-1">
           {swState === "unsupported"
             ? "이 브라우저는 오프라인 저장을 지원하지 않아요 (온라인에서만 플레이)"
             : swState === "error"
               ? "오프라인 저장을 준비하지 못했어요. 브라우저가 서비스 워커를 막고 있거나 네트워크가 불안정할 수 있어요."
-              : swState === "ready" && cached
-                ? "오프라인 저장 완료 — 인터넷이 끊겨도 두 게임 모두 플레이됩니다"
-                : swState === "ready"
-                  ? "오프라인 준비됨 · 게임 파일을 캐시하는 중…"
-                  : "오프라인 저장을 준비하는 중…"}
+              : swState === "incomplete"
+                ? "오프라인 저장이 아직 끝나지 않았어요. 새로고침하거나 다시 시도해 주세요."
+                : swState === "ready" && cached
+                  ? "오프라인 저장 완료 — 인터넷이 끊겨도 두 게임 모두 플레이됩니다"
+                  : swState === "ready"
+                    ? "오프라인 준비됨 · 게임 파일을 캐시하는 중…"
+                    : "오프라인 저장을 준비하는 중…"}
         </span>
-        {swState === "error" ? (
+        {swState === "error" || swState === "incomplete" ? (
           <button
             type="button"
             onClick={() => {
