@@ -10,27 +10,61 @@ type SwState = "idle" | "ready" | "unsupported" | "error";
 /** 지금 페이지가 이미 불러온 스크립트·스타일을 모아 서비스 워커에 캐시시킨다. */
 function collectResources(): string[] {
   const urls = new Set<string>([`${window.location.origin}/games`]);
+  const add = (raw: string | null) => {
+    if (!raw) return;
+    try {
+      const url = new URL(raw, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+      if (
+        url.pathname.startsWith("/_next/static/") ||
+        url.pathname.startsWith("/audio/") ||
+        url.pathname.startsWith("/icons/")
+      ) {
+        urls.add(url.href);
+      }
+    } catch {
+      /* 이상한 URL은 건너뛴다 */
+    }
+  };
+
   try {
     const entries = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
-    for (const entry of entries) {
-      try {
-        const url = new URL(entry.name);
-        if (url.origin !== window.location.origin) continue;
-        if (
-          url.pathname.startsWith("/_next/static/") ||
-          url.pathname.startsWith("/audio/") ||
-          url.pathname.startsWith("/icons/")
-        ) {
-          urls.add(url.href);
-        }
-      } catch {
-        /* 이상한 URL은 건너뛴다 */
-      }
-    }
+    for (const entry of entries) add(entry.name);
   } catch {
     /* performance API가 없어도 무방 */
   }
+
+  // 나이 옥 브라우저용 nomodule 스크립트는 실제로는 요청되지 않으므로 DOM에서 직접 챙긴다.
+  try {
+    document.querySelectorAll<HTMLScriptElement>("script[src]").forEach((script) => {
+      if (!script.noModule) return;
+      add(script.getAttribute("src"));
+    });
+    document.querySelectorAll<HTMLLinkElement>('link[rel="preload"], link[rel="stylesheet"]').forEach((link) => {
+      add(link.getAttribute("href"));
+    });
+  } catch {
+    /* 무시 */
+  }
+
   return [...urls].slice(0, 150);
+}
+
+/** 브라우저 캐시에 /games 문서가 들어있는지 확인 (오프라인 준비 완료 판단용) */
+async function hasOfflinePage(): Promise<boolean> {
+  if (typeof window === "undefined" || !("caches" in window)) return false;
+  try {
+    const names = await caches.keys();
+    for (const name of names) {
+      if (!name.startsWith("china-poten-")) continue;
+      const cache = await caches.open(name);
+      const hit = await cache.match("/games");
+      if (hit) return true;
+    }
+  } catch {
+    /* 캐시 API를 쓸 수 없으면 미준비로 본다 */
+  }
+  return false;
 }
 
 export default function GamesHub() {
@@ -77,6 +111,17 @@ export default function GamesHub() {
     let cancelled = false;
     const after = (ms: number) => new Promise<null>((resolve) => window.setTimeout(() => resolve(null), ms));
 
+    // 캐시에 /games 문서가 들어설 때까지 잠시 확인한다 (메시지가 오지 않아도 상태를 정확히 표시).
+    const watchCache = async () => {
+      for (let i = 0; i < 12 && !cancelled; i += 1) {
+        if (await hasOfflinePage()) {
+          if (!cancelled) setCached(true);
+          return;
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 700));
+      }
+    };
+
     const pushCache = async (registration: ServiceWorkerRegistration | null) => {
       try {
         const worker =
@@ -108,6 +153,7 @@ export default function GamesHub() {
         }
         setSwState("ready");
         await pushCache(registration);
+        void watchCache();
       } catch {
         if (!cancelled) setSwState("error");
       }
