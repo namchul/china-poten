@@ -91,7 +91,7 @@ export default function GamesHub() {
       try {
         setSwState("idle");
         const registration = await Promise.race([
-          navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }),
+          navigator.serviceWorker.register("/sw.js", { scope: "/games", updateViaCache: "none" }),
           after(12_000),
         ]);
         if (cancelled) return;
