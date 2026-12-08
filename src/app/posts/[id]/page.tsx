@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getStore } from "@/lib/store";
+import { boardLabel } from "@/lib/constants";
+import { formatCount, formatDateTime, formatRelative } from "@/lib/format";
+import PostInteractions from "@/components/PostInteractions";
+import CommentSection from "@/components/CommentSection";
+import ViewCounter from "@/components/ViewCounter";
+
+export const dynamic = "force-dynamic";
+
+interface Params {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const post = await getStore().getPost(id);
+    if (!post) return { title: "글을 찾을 수 없습니다" };
+    return {
+      title: post.title,
+      description: post.content.slice(0, 150).replace(/\s+/g, " "),
+      openGraph: {
+        type: "article",
+        title: post.title,
+        description: post.content.slice(0, 150).replace(/\s+/g, " "),
+        publishedTime: post.created_at,
+      },
+    };
+  } catch {
+    return { title: "차이나포텐" };
+  }
+}
+
+export default async function PostPage({ params }: Params) {
+  const { id } = await params;
+
+  const store = getStore();
+  const post = await store.getPost(id);
+  if (!post) notFound();
+
+  const comments = await store.getComments(post.id);
+
+  return (
+    <div className="mx-auto max-w-[860px] space-y-4">
+      <div className="flex items-center justify-between text-[12px]">
+        <Link
+          href={post.board ? `/?board=${post.board}` : "/"}
+          className="font-medium text-[#5f6873] hover:text-navy hover:underline dark:text-[#9aa5b2] dark:hover:text-[#8ab4ff]"
+        >
+          ← {boardLabel(post.board)} 목록
+        </Link>
+        <span className="text-[11.5px] text-[#a3abb6] dark:text-[#6b7683]">{formatDateTime(post.created_at)}</span>
+      </div>
+
+      <article className="card overflow-hidden">
+        <header className="border-b border-[#eceff2] px-4 py-4 dark:border-[#232830] pc:px-6">
+          <span className="chip bg-[#eef1f7] text-[#3a4a6b] dark:bg-[#1e2533] dark:text-[#9fb0ca]">
+            {boardLabel(post.board)}
+          </span>
+          <h1 className="mt-1.5 text-[19px] font-bold leading-snug text-[#151a21] dark:text-[#eef1f5] pc:text-[22px]">
+            {post.title}
+          </h1>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-[#8b95a3]">
+            <span className="font-semibold text-[#3b434e] dark:text-[#c4ccd6]">{post.nickname}</span>
+            <span aria-hidden>·</span>
+            <time dateTime={post.created_at}>{formatRelative(post.created_at)}</time>
+            <span aria-hidden>·</span>
+            <span>
+              조회 <b className="font-semibold tabular-nums">{formatCount(post.view_count)}</b>
+            </span>
+            <span aria-hidden>·</span>
+            <span>
+              추천 <b className="font-semibold tabular-nums text-navy dark:text-[#8ab4ff]">{post.recommend_count}</b>
+            </span>
+            {post.downvote_count > 0 ? (
+              <>
+                <span aria-hidden>·</span>
+                <span>비추 {post.downvote_count}</span>
+              </>
+            ) : null}
+          </div>
+        </header>
+
+        <div className="min-h-[180px] whitespace-pre-wrap break-words px-4 py-6 text-[15px] leading-[1.8] text-[#262c34] dark:text-[#dbe0e6] pc:px-6">
+          {post.content}
+        </div>
+
+        <PostInteractions
+          postId={post.id}
+          board={post.board}
+          recommendCount={post.recommend_count}
+          downvoteCount={post.downvote_count}
+          reportCount={post.report_count}
+        />
+      </article>
+
+      <CommentSection postId={post.id} comments={comments} />
+
+      <div className="flex items-center justify-center gap-2 pb-2">
+        <Link href="/" className="btn-ghost h-9 px-5 text-[13px]">
+          목록으로
+        </Link>
+        <Link href="/write" className="btn-primary h-9 px-5 text-[13px]">
+          새 글 쓰기
+        </Link>
+      </div>
+
+      <ViewCounter postId={post.id} />
+    </div>
+  );
+}
