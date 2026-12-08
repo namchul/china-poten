@@ -55,7 +55,9 @@ for (const post of raw.posts) {
   out.push(`    ${q(post.nickname)},`);
   out.push(`    extensions.crypt(${q(password)}, extensions.gen_salt('bf')),`);
   out.push(`    ${Number(post.view_count)}, ${Number(post.recommend_count)}, ${Number(post.downvote_count)},`);
-  out.push(`    ${post.comments.length}, ${ago(post.minutesAgo)}`);
+  // 댓글 수는 아래에서 넣는 comments 행에 트리거(comments_count_trg)가 +1 씩 더한다.
+  // 여기에 post.comments.length 를 넣으면 트리거와 겹쳐 두 배가 되므로 0 으로 시작한다.
+  out.push(`    0, ${ago(post.minutesAgo)}`);
   out.push("  )");
   out.push("  returning id into v_post;");
   out.push("");
@@ -73,6 +75,10 @@ for (const post of raw.posts) {
   }
 }
 
+out.push("  -- 댓글 수를 실제 comments 행 수와 맞춘다(트리거 누적값 보정).");
+out.push("  update public.posts p");
+out.push("     set comment_count = (select count(*) from public.comments c where c.post_id = p.id);");
+out.push("");
 out.push("  raise notice '시드 게시글 " + raw.posts.length + "건과 댓글을 넣었습니다.';");
 out.push("end $seed$;");
 out.push("");

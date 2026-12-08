@@ -47,7 +47,7 @@ begin
     '베이징첫여행',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     412, 6, 0,
-    3, now() - interval '38 minutes'
+    0, now() - interval '38 minutes'
   )
   returning id into v_post;
 
@@ -92,7 +92,7 @@ begin
     '결혼6년차',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     1290, 12, 1,
-    4, now() - interval '95 minutes'
+    0, now() - interval '95 minutes'
   )
   returning id into v_post;
 
@@ -131,7 +131,7 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
     '소싱3개월차',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     2310, 18, 2,
-    3, now() - interval '190 minutes'
+    0, now() - interval '190 minutes'
   )
   returning id into v_post;
 
@@ -174,7 +174,7 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
     '결제연구소',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     1870, 9, 0,
-    2, now() - interval '320 minutes'
+    0, now() - interval '320 minutes'
   )
   returning id into v_post;
 
@@ -204,7 +204,7 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
     '마일리지생활자',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     990, 11, 0,
-    1, now() - interval '500 minutes'
+    0, now() - interval '500 minutes'
   )
   returning id into v_post;
 
@@ -236,7 +236,7 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
     '항셍개미',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     3120, 7, 3,
-    3, now() - interval '700 minutes'
+    0, now() - interval '700 minutes'
   )
   returning id into v_post;
 
@@ -263,7 +263,7 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
     '훠궈러버',
     extensions.crypt('1234', extensions.gen_salt('bf')),
     640, 4, 0,
-    2, now() - interval '1440 minutes'
+    0, now() - interval '1440 minutes'
   )
   returning id into v_post;
 
@@ -271,6 +271,10 @@ D업체: kg당 3,900원, 대신 최소 20kg부터.
   values
     (v_post, '충칭거주', '지팡커우 근처면 珮姐(페이지에) 추천합니다. 유명해서 줄 서니 예약하거나 이른 시간에 가세요. 맵기는 鸳鸯锅(위안양궈)로 시키면 한쪽이 맑은 육수입니다.', extensions.crypt('1234', extensions.gen_salt('bf')), now() - interval '1300 minutes'),
     (v_post, '훠궈러버', '鸳鸯锅 시키면 아이도 먹을 수 있겠네요. 감사합니다!', extensions.crypt('1234', extensions.gen_salt('bf')), now() - interval '1200 minutes');
+
+  -- 댓글 수를 실제 comments 행 수와 맞춘다(트리거 누적값 보정).
+  update public.posts p
+     set comment_count = (select count(*) from public.comments c where c.post_id = p.id);
 
   raise notice '시드 게시글 7건과 댓글을 넣었습니다.';
 end $seed$;
