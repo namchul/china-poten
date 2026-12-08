@@ -20,6 +20,14 @@ export default function Header() {
         <div className="ml-auto flex items-center gap-1.5">
           <ThemeToggle />
           <Link
+            href="/games"
+            aria-label="미니게임"
+            className="inline-flex h-9 items-center gap-1 rounded-md border border-white/25 px-2.5 text-[13px] font-bold text-white/90 transition hover:bg-white/10"
+          >
+            <span aria-hidden>🎮</span>
+            <span className="hidden sm:inline">게임</span>
+          </Link>
+          <Link
             href="/write"
             className="inline-flex h-9 items-center gap-1 rounded-md bg-white px-3 text-[13px] font-bold text-navy transition hover:bg-white/90"
           >

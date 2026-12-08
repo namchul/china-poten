@@ -13,6 +13,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "daily" 
   { path: "/?board=direct", priority: 0.8, changeFrequency: "daily" },
   { path: "/?board=finance", priority: 0.8, changeFrequency: "daily" },
   { path: "/?board=life", priority: 0.8, changeFrequency: "daily" },
+  { path: "/games", priority: 0.6, changeFrequency: "weekly" },
   { path: "/write", priority: 0.5, changeFrequency: "monthly" },
   { path: "/rules", priority: 0.3, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },

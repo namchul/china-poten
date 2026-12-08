@@ -28,6 +28,9 @@ export default function SiteFooter() {
           <Link href="/?board=hotdeal" className="hover:text-navy hover:underline dark:hover:text-[#8ab4ff]">
             🛒 직구·핫딜
           </Link>
+          <Link href="/games" className="hover:text-navy hover:underline dark:hover:text-[#8ab4ff]">
+            🎮 미니게임
+          </Link>
           <Link href="/write" className="hover:text-navy hover:underline dark:hover:text-[#8ab4ff]">
             글쓰기
           </Link>

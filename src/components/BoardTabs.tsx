@@ -8,6 +8,7 @@ export default function BoardTabs() {
   const pathname = usePathname();
   const params = useSearchParams();
   const isHome = pathname === "/";
+  const isGames = pathname === "/games";
   const current = isHome ? params.get("board") ?? "all" : "";
   const q = params.get("q") ?? "";
 
@@ -40,6 +41,22 @@ export default function BoardTabs() {
             </Link>
           );
         })}
+        <Link
+          href="/games"
+          aria-current={isGames ? "page" : undefined}
+          className={[
+            "relative flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-2.5 text-[13px] transition-colors",
+            isGames
+              ? "font-extrabold text-navy dark:text-[#8ab4ff]"
+              : "font-medium text-[#5f6873] hover:text-navy dark:text-[#9aa5b2] dark:hover:text-[#c9d8f5]",
+          ].join(" ")}
+        >
+          <span aria-hidden>🎮</span>
+          게임
+          {isGames ? (
+            <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-navy dark:bg-[#8ab4ff]" />
+          ) : null}
+        </Link>
       </div>
     </nav>
   );
