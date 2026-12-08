@@ -1,7 +1,7 @@
-export type BoardKey = "all" | "free" | "travel" | "direct" | "finance" | "life" | "poten";
+export type BoardKey = "all" | "free" | "travel" | "direct" | "hotdeal" | "finance" | "life" | "poten";
 
 /** 실제 DB(board 컬럼)에 저장되는 게시판 값 */
-export type PostBoard = "free" | "travel" | "direct" | "finance" | "life";
+export type PostBoard = "free" | "travel" | "direct" | "hotdeal" | "finance" | "life";
 
 export type SortKey = "latest" | "recommend" | "comments";
 
@@ -18,12 +18,18 @@ export interface PostSummary {
   downvote_count: number;
   comment_count: number;
   created_at: string;
+  /** 직구·핫딜 게시판의 가격 표기 (예: "12,900원 · 무료배송") */
+  price_label: string | null;
 }
 
 export interface Post extends PostSummary {
   content: string;
   report_count: number;
   blinded: boolean;
+  /** 제휴·최저가 링크 (http/https) */
+  deal_url: string | null;
+  /** 유튜브·틱톡·MP4 등 동영상 URL */
+  video_url: string | null;
 }
 
 export interface Comment {
@@ -55,6 +61,9 @@ export interface NewPostInput {
   content: string;
   nickname: string;
   password: string;
+  deal_url?: string | null;
+  price_label?: string | null;
+  video_url?: string | null;
 }
 
 export interface NewCommentInput {

@@ -16,8 +16,8 @@ import type {
 } from "@/lib/types";
 
 const SUMMARY_COLUMNS =
-  "id, board, title, nickname, view_count, recommend_count, downvote_count, comment_count, created_at";
-const POST_COLUMNS = `${SUMMARY_COLUMNS}, content, report_count, blinded`;
+  "id, board, title, nickname, view_count, recommend_count, downvote_count, comment_count, price_label, created_at";
+const POST_COLUMNS = `${SUMMARY_COLUMNS}, content, report_count, blinded, deal_url, video_url`;
 
 /** PostgREST or() 문법에서 구분자로 쓰이는 문자를 제거한다. */
 function sanitizeSearch(input: string): string {
@@ -117,6 +117,9 @@ export function createSupabaseStore(): Store {
         p_content: input.content,
         p_nickname: input.nickname,
         p_password: input.password,
+        p_deal_url: input.deal_url ?? null,
+        p_price_label: input.price_label ?? null,
+        p_video_url: input.video_url ?? null,
       });
       if (error) fail("글 작성", error.message);
       if (!data) fail("글 작성", "생성된 글 id가 없습니다.");

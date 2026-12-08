@@ -53,6 +53,11 @@ export default function PostList({ posts }: { posts: PostSummary[] }) {
                 <span className="chip bg-[#eef1f7] text-[#3a4a6b] dark:bg-[#1e2533] dark:text-[#9fb0ca]">
                   {boardLabel(post.board)}
                 </span>
+                {post.price_label ? (
+                  <span className="chip max-w-[180px] truncate bg-[#fff0e6] text-[#b4581f] dark:bg-[#2a1c12] dark:text-[#ffb184]">
+                    {post.price_label}
+                  </span>
+                ) : null}
                 <h3 className="min-w-0 max-w-full line-clamp-1 text-[14.5px] font-semibold leading-6 text-[#1a1f27] group-hover:text-navy dark:text-[#e8ebef] dark:group-hover:text-[#8ab4ff] pc:text-[15px]">
                   {post.title}
                   {post.comment_count > 0 ? (

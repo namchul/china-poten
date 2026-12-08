@@ -1,10 +1,26 @@
 import Link from "next/link";
 import { POTEN_THRESHOLD, RULES, SITE_NAME } from "@/lib/constants";
 import type { PostSummary } from "@/lib/types";
+import type { ChinaWeatherData } from "@/lib/china-weather";
+import type { ExchangeData } from "@/lib/exchange";
+import SponsorBanner from "./SponsorBanner";
+import AdSlot from "./AdSlot";
+import ChinaWeather from "./ChinaWeather";
+import ExchangeWidget from "./ExchangeWidget";
 
-export default function Sidebar({ top }: { top: PostSummary[] }) {
+export default function Sidebar({
+  top,
+  weather,
+  exchange,
+}: {
+  top: PostSummary[];
+  weather?: ChinaWeatherData;
+  exchange?: ExchangeData;
+}) {
   return (
     <aside className="space-y-4" aria-label="사이드바">
+      {weather ? <ChinaWeather data={weather} /> : null}
+      {exchange ? <ExchangeWidget data={exchange} /> : null}
       <section className="card overflow-hidden">
         <h2 className="flex items-center gap-1.5 border-b border-[#eceff2] px-4 py-3 text-[13px] font-extrabold text-[#2b323b] dark:border-[#232830] dark:text-[#dbe0e6]">
           <span aria-hidden>🔥</span> 실시간 포텐 TOP 5
@@ -40,6 +56,10 @@ export default function Sidebar({ top }: { top: PostSummary[] }) {
           </ol>
         )}
       </section>
+
+      <SponsorBanner />
+
+      <AdSlot position="sidebar" />
 
       <section className="card p-4">
         <h2 className="text-[13px] font-extrabold text-[#2b323b] dark:text-[#dbe0e6]">커뮤니티 이용 규칙</h2>

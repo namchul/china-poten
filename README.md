@@ -100,15 +100,21 @@ curl -X POST https://내도메인/api/admin/posts/<post-id>/blind \
 | --- | --- |
 | `/` | 게시판 목록 (탭 · 정렬 · 검색 · 페이지네이션 · 사이드바) |
 | `/?board=poten` | 🔥 포텐 — 추천 10개 이상 자동 승격 |
+| `/?board=hotdeal` | 🛒 직구·핫딜 — 제휴 링크(`deal_url`)·가격 표기(`price_label`) |
 | `/?board=travel` 등 | 자유 / 여행·비자 / 1688·직구 / 증시·경제 / 생활·Q&A |
 | `/?sort=recommend` `?sort=comments` `?q=검색어` | 추천순 · 댓글순 · 제목/내용 검색 |
-| `/posts/[id]` | 글 상세 (추천/비추천 · 신고 · 삭제 · 댓글) |
-| `/write` | 글쓰기 (게시판 · 닉네임 · 4자리 비밀번호 · 제목 · 내용) |
-| `/rules` | 이용 규칙 · 포텐/신고 정책 · 비밀번호 안내 |
+| `/posts/[id]` | 글 상세 (추천/비추천 · 신고 · 삭제 · 댓글 · 동영상 임베드) |
+| `/write` | 글쓰기 (게시판 · 닉네임 · 4자리 비밀번호 · 제목 · 내용 · 동영상/딜 링크) |
+| `/rules` | 이용약관 · 운영정책 · 포텐/신고 정책 · 광고 고지 |
+| `/privacy` | 개인정보처리방침 (애드센스 심사 필수) |
+| `/about` | 사이트 소개 · 문의 · 광고·제휴 고지 |
+| `/robots.txt` `/sitemap.xml` | 검색엔진용 (sitemap 은 게시글 URL 동적 포함) |
 
 **레이아웃**: 780px 이상(`pc:` 브레이크포인트)에서 `본문 + 288px 사이드바` 2단, 그 미만은 1단 풀폭.
-사이드바에는 **실시간 포텐 TOP 5** 와 **커뮤니티 이용 규칙**이 들어갑니다.
+사이드바에는 **중국 현지 시각·날씨**(베이징·상하이·광저우·선전·청두·허페이), **오늘 환율**(1 CNY / 1 USD → 원),
+**실시간 포텐 TOP 5**, 제휴 배너, 광고 슬롯, 커뮤니티 이용 규칙이 들어갑니다. 모바일에서는 목록 위에 시각·날씨 띠가 따로 나옵니다.
 헤더는 네이비(`#243b6b`) 고정, 오른쪽에 테마 토글(🌙/☀️) — 다크모드는 `class` 전략 + localStorage 저장.
+왼쪽 아래에는 **미니 BGM 플레이어**(중국풍 로파이, 반복·볼륨, 자동재생 없음)가 떠 있습니다.
 
 ---
 
@@ -170,21 +176,70 @@ china-community/
 
 ---
 
-## 7. 검증 결과
+## 7. v1.1 — 수익화·SEO·생활 위젯
+
+### ① 🛒 직구·핫딜 게시판 (`hotdeal`)
+
+- 글에 선택 항목 `deal_url`(알리·테무·쿠팡 제휴 링크), `price_label`(예: `12,900원 · 무료배송`)을 저장합니다.
+- 상세 화면에 가격 카드와 **“최저가/직구 보러가기 →”** 버튼이 붙고, 링크에는 `rel="sponsored nofollow"` 가 붙습니다.
+- DB: `supabase/migrations/2026-12-09-v1.1-hotdeal-video.sql` 로 컬럼·제약·`create_post` RPC 를 교체했습니다
+  (`schema.sql` 도 같은 상태이므로 새로 설치할 때는 schema.sql 만 실행하면 됩니다).
+
+### ② 구글 애드센스 준비
+
+- `src/components/AdSlot.tsx` — 상단 / 본문 하단 / 사이드바 반응형 슬롯.
+- `NEXT_PUBLIC_ADSENSE_CLIENT` 가 있으면 로더 스크립트 + `<ins class="adsbygoogle">` 를 실제로 렌더링하고,
+  없으면 같은 높이의 “광고·제휴 영역” 자리만 보여 줍니다(빈 광고로 잡히지 않게).
+- 심사용 페이지: `/privacy` `/rules`(이용약관) `/about` + `robots.txt``sitemap.xml`, 푸터에서 바로 연결.
+
+### ③ 중국 여행·직구 필수템 제휴 배너
+
+- `src/lib/sponsors.ts` 의 목록 또는 `NEXT_PUBLIC_SPONSOR_*_URL` 환경변수로 eSIM·VPN·알리페이·배대지 링크를 바꿉니다.
+- 배너에는 “제휴 링크 포함” 고지를 항상 표시합니다.
+
+### ④ 동영상 첨부 (`video_url`)
+
+- `/write` 에서 유튜브(일반·Shorts)·틱톡·MP4 링크를 넣으면 상세에서 바로 재생됩니다(`src/components/VideoEmbed.tsx`).
+- 재생할 수 없는 주소는 재생 카드를 만들지 않습니다(임의 사이트를 iframe 으로 열지 않는 원칙).
+
+### ⑤ 중국 현지 시각·날씨 · 환율
+
+- `src/lib/china-weather.ts` — Open-Meteo(API 키 불필요)로 6개 도시 현재 기온·날씨를 한 번에 조회, `revalidate: 1800`.
+- 시각은 `Asia/Shanghai`(UTC+8) 기준으로 초 단위 갱신(`src/components/ChinaClock.tsx`).
+- `src/lib/exchange.ts` — open.er-api.com 의 CNY 기준 환율표로 `1 CNY → 원`, `1 USD → 원` 계산, 30분 캐시.
+
+### ⑥ 미니 BGM 플레이어
+
+- `public/audio/china-poten-bgm.mp3` (AI 생성 인스트루멘탈, 116초) + `src/components/BgmPlayer.tsx`.
+- 자동재생하지 않고(브라우저 정책), 루트 레이아웃에 있어 페이지를 옮겨도 재생이 이어집니다. 기본 볼륨 22%.
+
+### ⑦ SEO
+
+- 게시판별 `generateMetadata`, 게시글별 동적 메타데이터(canonical · OG · twitter · keywords).
+- `/sitemap.xml` 이 Supabase의 공개 게시글 URL(`/posts/{id}`, 최대 500건)을 동적으로 포함합니다.
+
+---
+
+## 8. 검증 결과
 
 이 저장소에서 실제로 실행한 결과입니다.
 
 ```
 npm run typecheck   → 오류 0
 npm run lint        → ✔ No ESLint warnings or errors
-npm run build       → ✓ Compiled successfully (13 routes)
-npm run test:sql    → 26/26 통과 (schema.sql·seed.sql 실제 실행)
-scripts/smoke-test  → 19/19 통과
+npm run build       → ✓ Compiled successfully (17 routes)
+npm run test:sql    → 32/32 통과 (schema.sql·seed.sql 실제 실행)
+scripts/smoke-test  → 19/19 통과 (운영 Supabase 연결 상태)
 ```
+
+로컬 프로덕션 서버에서 추가로 확인한 것: 직구·핫딜 글 작성 → 상세에 가격 카드·**“최저가/직구 보러가기 →”**·
+유튜브 임베드 렌더 → 삭제, `/privacy` `/about` `/rules` `/robots.txt` `/sitemap.xml` 200,
+사이드바 날씨(6도시)·환율(1 CNY 197.5원 / 1 USD 1,319원)·BGM 버튼 렌더.
 
 `npm run test:sql` 은 WASM Postgres(PGlite)에서 `schema.sql`·`seed.sql`을 그대로 실행해
 시드 7건/댓글 18건 삽입, 댓글 수 트리거, 추천 중복 차단, 신고 5회 자동 블라인드,
-비밀번호 검증 삭제, anon 역할의 `password_hash` 조회 차단·직접 INSERT 차단까지 확인합니다.
+비밀번호 검증 삭제, anon 역할의 `password_hash` 조회 차단·직접 INSERT 차단,
+그리고 v1.1 의 `hotdeal` 게시판·`deal_url`·`price_label`·`video_url` 저장과 http(s) 외 링크 거부까지 확인합니다.
 (PGlite에는 pgcrypto가 없어 `crypt`/`gen_salt`만 동등한 스텁으로 대체합니다.)
 
 스모크 테스트가 확인하는 것: 홈/탭/검색/정렬 200, 글 작성→상세, 잘못된 입력 422,
@@ -193,7 +248,7 @@ scripts/smoke-test  → 19/19 통과
 
 ---
 
-## 8. 운영 시 알아 둘 점 (한계)
+## 9. 운영 시 알아 둘 점 (한계)
 
 - **4자리 비밀번호**는 익명 게시판 관례상 brute force에 취약합니다. 삭제 API 레이트 리밋과
   bcrypt 해시로 완화했지만, 중요한 글은 작성 직후 내용을 따로 보관하는 정책으로 안내하고 있습니다.

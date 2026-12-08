@@ -23,6 +23,9 @@ export async function POST(req: NextRequest) {
       content: parsed.value.content,
       nickname: parsed.value.nickname,
       password: parsed.value.password,
+      deal_url: parsed.value.deal_url,
+      price_label: parsed.value.price_label,
+      video_url: parsed.value.video_url,
     });
     return jsonOk({ id });
   } catch (error) {

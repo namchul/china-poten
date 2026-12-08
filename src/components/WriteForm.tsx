@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTENT_MAX, NICKNAME_MAX, POST_BOARDS, TITLE_MAX } from "@/lib/constants";
+import { CONTENT_MAX, DEAL_URL_MAX, NICKNAME_MAX, POST_BOARDS, PRICE_LABEL_MAX, TITLE_MAX, VIDEO_URL_MAX } from "@/lib/constants";
 import { loadNickname, saveNickname } from "@/lib/client-token";
 import type { PostBoard } from "@/lib/types";
 
@@ -13,6 +13,9 @@ export default function WriteForm({ defaultBoard }: { defaultBoard: PostBoard })
   const [password, setPassword] = useState("");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [dealUrl, setDealUrl] = useState("");
+  const [priceLabel, setPriceLabel] = useState("");
+  const [videoUrl, setVideoUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -28,7 +31,16 @@ export default function WriteForm({ defaultBoard }: { defaultBoard: PostBoard })
       const response = await fetch("/api/posts", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ board, nickname, password, title, content }),
+        body: JSON.stringify({
+          board,
+          nickname,
+          password,
+          title,
+          content,
+          deal_url: dealUrl,
+          price_label: priceLabel,
+          video_url: videoUrl,
+        }),
       });
       const data = (await response.json()) as { ok: boolean; id?: string; error?: string };
       if (!data.ok || !data.id) {
@@ -134,6 +146,65 @@ export default function WriteForm({ defaultBoard }: { defaultBoard: PostBoard })
             placeholder={"경험·정보를 자세히 적어 주세요.\n\n· 확인한 시점과 출처를 함께 적으면 다른 분들에게 도움이 됩니다.\n· 개인정보(여권번호·연락처·주소)는 절대 올리지 마세요."}
             className="input resize-y leading-7"
           />
+        </label>
+
+        {board === "hotdeal" ? (
+          <div className="mt-3 rounded-md border border-[#f6d7c4] bg-[#fff8f3] p-3 dark:border-[#4a2f21] dark:bg-[#231913]">
+            <p className="text-[12px] font-bold text-[#b4581f] dark:text-[#e8a273]">직구·핫딜 정보 (선택)</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_200px]">
+              <label className="block">
+                <span className="mb-1 block text-[11.5px] font-semibold text-[#7a838f] dark:text-[#9aa5b2]">
+                  제품/제휴 링크 (알리·테무·쿠팡)
+                </span>
+                <input
+                  type="url"
+                  value={dealUrl}
+                  onChange={(event) => setDealUrl(event.target.value)}
+                  maxLength={DEAL_URL_MAX}
+                  inputMode="url"
+                  autoComplete="off"
+                  placeholder="https://..."
+                  className="input h-[38px] py-0"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-[11.5px] font-semibold text-[#7a838f] dark:text-[#9aa5b2]">
+                  가격 표기
+                </span>
+                <input
+                  type="text"
+                  value={priceLabel}
+                  onChange={(event) => setPriceLabel(event.target.value)}
+                  maxLength={PRICE_LABEL_MAX}
+                  placeholder="12,900원 · 무료배송"
+                  className="input h-[38px] py-0"
+                />
+              </label>
+            </div>
+            <p className="mt-1.5 text-[11px] leading-4 text-[#a1653c] dark:text-[#c99b7c]">
+              링크를 넣으면 글 아래에 “최저가/직구 보러가기 →” 버튼이 붙습니다. 제휴 링크라면 본문에 광고 고지를
+              적어 주세요. 가격은 바뀔 수 있다는 안내가 자동으로 표시됩니다.
+            </p>
+          </div>
+        ) : null}
+
+        <label className="mt-3 block">
+          <span className="mb-1 block text-[12px] font-semibold text-[#5f6873] dark:text-[#9aa5b2]">
+            동영상 URL <span className="font-normal text-[#a3abb6]">(선택 · 유튜브·틱톡·MP4)</span>
+          </span>
+          <input
+            type="url"
+            value={videoUrl}
+            onChange={(event) => setVideoUrl(event.target.value)}
+            maxLength={VIDEO_URL_MAX}
+            inputMode="url"
+            autoComplete="off"
+            placeholder="https://www.youtube.com/watch?v=... 또는 https://www.tiktok.com/@user/video/..."
+            className="input h-[38px] py-0"
+          />
+          <span className="mt-1 block text-[11px] leading-4 text-[#9aa3af]">
+            넣으면 글 상세에서 바로 재생되는 영상 카드가 붙습니다. (유튜브 Shorts·틱톡 링크도 됩니다)
+          </span>
         </label>
       </div>
 

@@ -1,23 +1,72 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getStore } from "@/lib/store";
-import { PAGE_SIZE, POTEN_THRESHOLD, SEARCH_MAX, boardLabel, parseBoard, parseSort } from "@/lib/constants";
+import {
+  BOARD_DESCRIPTION,
+  PAGE_SIZE,
+  POTEN_THRESHOLD,
+  SEARCH_MAX,
+  boardLabel,
+  parseBoard,
+  parseSort,
+} from "@/lib/constants";
 import type { BoardKey, ListResult, PostSummary } from "@/lib/types";
 import PostList from "@/components/PostList";
 import Pagination from "@/components/Pagination";
 import Sidebar from "@/components/Sidebar";
 import SortTabs from "@/components/SortTabs";
+import AdSlot from "@/components/AdSlot";
+import SponsorBanner from "@/components/SponsorBanner";
+import ChinaWeather from "@/components/ChinaWeather";
+import { getChinaWeather } from "@/lib/china-weather";
+import { getExchangeRates } from "@/lib/exchange";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "차이나포텐 - 중국 여행·직구·증시 커뮤니티",
-  description:
-    "중국 여행·비자, 1688·직구, 알리페이·위챗페이, 항셍테크 증시 정보를 나누는 공개 커뮤니티. 회원가입 없이 닉네임과 4자리 비밀번호로 참여하세요.",
-};
-
 interface SearchParams {
   [key: string]: string | string[] | undefined;
+}
+
+const BOARD_KEYWORDS: Record<string, string> = {
+  all: "중국 커뮤니티, 중국 여행, 중국 직구",
+  poten: "중국 커뮤니티 인기글, 포텐",
+  free: "중국 생활, 중국 뉴스, 재중 한국인",
+  travel: "중국 여행, 중국 비자, F-6 결혼비자, 상하이 여행",
+  direct: "1688 직구, 타오바오, 배대지, 사입",
+  hotdeal: "중국 직구 핫딜, 알리 익스프레스, 테무, 최저가",
+  finance: "중국 증시, 항셍, 상하이 종합지수, 위안화 환율",
+  life: "알리페이, 위챗페이, 중국 유학, 중국 생활 Q&A",
+};
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const board = parseBoard(params.board);
+  const isDefault = board === "all";
+  const name = board === "all" ? "전체 게시판" : board === "poten" ? "포텐" : boardLabel(board);
+  const description =
+    board === "all"
+      ? "중국 여행·비자, 1688·직구·핫딜, 알리페이·위챗페이, 항셍테크 증시 정보를 나누는 공개 커뮤니티. 회원가입 없이 닉네임과 4자리 비밀번호로 참여하세요."
+      : board === "poten"
+        ? "차이나포텐에서 지금 가장 반응이 좋은 중국 정보 글을 모았습니다. 추천 10개 이상을 받은 인기글만 보여 줍니다."
+        : BOARD_DESCRIPTION[board];
+
+  return {
+    title: isDefault ? { absolute: "차이나포텐 - 중국 여행·직구·증시 커뮤니티" } : name,
+    description,
+    keywords: (BOARD_KEYWORDS[board] ?? BOARD_KEYWORDS.all).split(", "),
+    alternates: { canonical: isDefault ? "/" : `/?board=${board}` },
+    openGraph: {
+      type: "website",
+      siteName: "차이나포텐",
+      locale: "ko_KR",
+      title: isDefault ? "차이나포텐 - 중국 여행·직구·증시 커뮤니티" : `${name} | 차이나포텐`,
+      description,
+    },
+  };
 }
 
 function boardTitle(board: BoardKey): string {
@@ -39,6 +88,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   let top: PostSummary[] = [];
   let loadError: string | null = null;
 
+  // 중국 현지 시각·날씨 · 환율 (Open-Meteo / open.er-api.com, 30분 캐시 — 실패해도 페이지는 그대로)
+  const [weather, exchange] = await Promise.all([getChinaWeather(), getExchangeRates()]);
+
   try {
     const store = getStore();
     const [list, poten] = await Promise.all([
@@ -56,11 +108,16 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <div className="grid grid-cols-1 gap-4 pc:grid-cols-[minmax(0,1fr)_288px] pc:gap-6">
       <section className="min-w-0">
-        <div className="card overflow-hidden">
+        <SponsorBanner variant="wide" />
+        <ChinaWeather data={weather} variant="strip" className="mt-3" />
+        <AdSlot position="top" className="mt-3" />
+
+        <div className="card mt-3 overflow-hidden">
           <div className="flex flex-col gap-2 border-b border-[#eceff2] px-3 py-3 dark:border-[#232830] sm:flex-row sm:items-center sm:justify-between pc:px-4">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <h1 className="text-[15px] font-extrabold text-[#1a1f27] dark:text-[#e8ebef]">
                 {board === "poten" ? "🔥 " : ""}
+                {board === "hotdeal" ? "🛒 " : ""}
                 {boardTitle(board)}
               </h1>
               <span className="text-[12px] text-[#8b95a3]">{data.total.toLocaleString("ko-KR")}건</span>
@@ -70,6 +127,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </div>
             <SortTabs current={sort} board={board} q={q} />
           </div>
+
+          {board !== "all" && board !== "poten" ? (
+            <p className="border-b border-[#eceff2] bg-[#fafbfc] px-3 py-2 text-[11.5px] leading-5 text-[#7a838f] dark:border-[#232830] dark:bg-[#141920] dark:text-[#8b95a3] pc:px-4">
+              {BOARD_DESCRIPTION[board]}
+            </p>
+          ) : null}
 
           {q ? (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[#eceff2] bg-[#fafbfc] px-3 py-2 text-[12px] text-[#5f6873] dark:border-[#232830] dark:bg-[#141920] dark:text-[#9aa5b2] pc:px-4">
@@ -118,9 +181,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             회원가입 없이 닉네임 + 숫자 4자리 비밀번호로 바로 참여할 수 있습니다.
           </span>
         </div>
+
+        <AdSlot position="bottom" className="mt-4" />
       </section>
 
-      <Sidebar top={top} />
+      <Sidebar top={top} weather={weather} exchange={exchange} />
 
       <Link
         href="/write"

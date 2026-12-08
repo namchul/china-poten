@@ -1,3 +1,5 @@
+import { DEAL_URL_MAX, PRICE_LABEL_MAX, VIDEO_URL_MAX } from "@/lib/constants";
+
 export const PASSWORD_PATTERN = /^\d{4}$/;
 
 export interface ValidationOk<T> {
@@ -36,6 +38,9 @@ export interface PostDraft {
   content: string;
   nickname: string;
   password: string;
+  deal_url: string | null;
+  price_label: string | null;
+  video_url: string | null;
 }
 
 export interface CommentDraft {
@@ -44,9 +49,49 @@ export interface CommentDraft {
   password: string;
 }
 
+export const POST_BOARD_KEYS = ["free", "travel", "direct", "hotdeal", "finance", "life"] as const;
+
+/**
+ * 링크 입력값 정규화. 빈 값은 null, http/https 만 허용한다.
+ * (javascript:·data: 같은 스킴으로 XSS 가 되지 않도록 스킴을 못바꾼다)
+ */
+export function normalizeHttpUrl(
+  value: unknown,
+  options: { label: string; max: number },
+): ValidationResult<string | null> {
+  const raw = asString(value).trim();
+  if (!raw) return { ok: true, value: null };
+  if (raw.length > options.max) {
+    return { ok: false, error: `${options.label}은(는) ${options.max}자 이내로 입력해 주세요.` };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return { ok: false, error: `${options.label} 주소 형식이 올바르지 않습니다. (http:// 또는 https://로 시작)` };
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return { ok: false, error: `${options.label}은(는) http:// 또는 https:// 주소만 쓸 수 있습니다.` };
+  }
+  if (!parsed.hostname.includes(".")) {
+    return { ok: false, error: `${options.label}에 올바른 도메인을 입력해 주세요.` };
+  }
+  return { ok: true, value: parsed.toString() };
+}
+
+export function normalizePriceLabel(value: unknown): ValidationResult<string | null> {
+  const raw = asString(value).trim().replace(/\s+/g, " ");
+  if (!raw) return { ok: true, value: null };
+  if (raw.length > PRICE_LABEL_MAX) {
+    return { ok: false, error: `가격 표기는 ${PRICE_LABEL_MAX}자 이내로 입력해 주세요.` };
+  }
+  if (/[\u0000-\u001f]/.test(raw)) return { ok: false, error: "가격 표기에 사용할 수 없는 문자가 있습니다." };
+  return { ok: true, value: raw };
+}
+
 export function normalizePostInput(body: Record<string, unknown>): ValidationResult<PostDraft> {
   const board = asString(body.board).trim();
-  if (!["free", "travel", "direct", "finance", "life"].includes(board)) {
+  if (!(POST_BOARD_KEYS as readonly string[]).includes(board)) {
     return { ok: false, error: "게시판을 선택해 주세요." };
   }
 
@@ -64,9 +109,27 @@ export function normalizePostInput(body: Record<string, unknown>): ValidationRes
   const password = normalizePassword(body.password);
   if (!password.ok) return password;
 
+  const dealUrl = normalizeHttpUrl(body.deal_url, { label: "직구 링크", max: DEAL_URL_MAX });
+  if (!dealUrl.ok) return dealUrl;
+
+  const priceLabel = normalizePriceLabel(body.price_label);
+  if (!priceLabel.ok) return priceLabel;
+
+  const videoUrl = normalizeHttpUrl(body.video_url, { label: "동영상 링크", max: VIDEO_URL_MAX });
+  if (!videoUrl.ok) return videoUrl;
+
   return {
     ok: true,
-    value: { board, title, content, nickname: nickname.value, password: password.value },
+    value: {
+      board,
+      title,
+      content,
+      nickname: nickname.value,
+      password: password.value,
+      deal_url: dealUrl.value,
+      price_label: priceLabel.value,
+      video_url: videoUrl.value,
+    },
   };
 }
 

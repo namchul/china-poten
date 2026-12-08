@@ -74,6 +74,9 @@ function buildSeedState(): MemoryState {
       comment_count: seed.comments.length,
       report_count: 0,
       blinded: false,
+      deal_url: null,
+      price_label: null,
+      video_url: null,
       created_at: minutesAgo(seed.minutesAgo),
       password_hash: passwordHash,
     });
@@ -112,6 +115,7 @@ function toSummary(post: PostRow): PostSummary {
     recommend_count: post.recommend_count,
     downvote_count: post.downvote_count,
     comment_count: post.comment_count,
+    price_label: post.price_label,
     created_at: post.created_at,
   };
 }
@@ -122,6 +126,8 @@ function toPost(post: PostRow): Post {
     content: post.content,
     report_count: post.report_count,
     blinded: post.blinded,
+    deal_url: post.deal_url,
+    video_url: post.video_url,
   };
 }
 
@@ -214,6 +220,9 @@ export function createMemoryStore(): Store {
         comment_count: 0,
         report_count: 0,
         blinded: false,
+        deal_url: input.deal_url ?? null,
+        price_label: input.price_label ?? null,
+        video_url: input.video_url ?? null,
         created_at: new Date().toISOString(),
         password_hash: hashPassword(input.password),
       });

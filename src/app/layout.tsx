@@ -5,8 +5,12 @@ import Header from "@/components/Header";
 import BoardTabs from "@/components/BoardTabs";
 import SiteFooter from "@/components/SiteFooter";
 import DemoBanner from "@/components/DemoBanner";
+import BgmPlayer from "@/components/BgmPlayer";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { adsenseClient } from "@/lib/adsense";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "차이나포텐 - 중국 여행·직구·증시 커뮤니티",
     template: "%s | 차이나포텐",
@@ -34,6 +38,9 @@ export const metadata: Metadata = {
     locale: "ko_KR",
   },
   robots: { index: true, follow: true },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {
@@ -58,12 +65,24 @@ const themeScript = `
 `;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const adsClient = adsenseClient();
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {adsClient ? (
+          <>
+            <meta name="google-adsense-account" content={adsClient} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
+              crossOrigin="anonymous"
+            />
+          </>
+        ) : null}
       </head>
       <body className="min-h-screen bg-[#f2f4f7] font-sans text-[#1f2328] antialiased dark:bg-[#0f1216] dark:text-[#e6e8eb]">
+        <p className="sr-only">{SITE_NAME} · 중국 여행·직구·증시 커뮤니티</p>
         <Header />
         <Suspense fallback={<div className="h-11 border-b border-[#e4e7eb] bg-white dark:border-[#252b33] dark:bg-[#151a1f]" />}>
           <BoardTabs />
@@ -71,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DemoBanner />
         <main className="mx-auto w-full max-w-[1120px] px-3 pb-16 pt-4 pc:px-5 pc:pt-6">{children}</main>
         <SiteFooter />
+        <BgmPlayer />
       </body>
     </html>
   );

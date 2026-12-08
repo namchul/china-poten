@@ -87,6 +87,56 @@ try {
 }
 check("create_post 비밀번호 4자리 검증", failed);
 
+// ---- v1.1: 직구·핫딜 게시판 + deal_url/price_label/video_url ----
+const hotdeal = await count(
+  `select public.create_post('hotdeal','알리 12,900원 핫딜','본문입니다','딜헌터','1234',
+     'https://ko.aliexpress.com/item/100500.html','12,900원 · 무료배송',
+     'https://www.youtube.com/watch?v=dQw4w9WgXcQ') as id`,
+);
+check("create_post: hotdeal 게시판 + 딜/영상 필드", Boolean(hotdeal.id), `id=${hotdeal.id}`);
+const hotdealRow = await count(
+  `select board, deal_url, price_label, video_url from public.posts where id = '${hotdeal.id}'`,
+);
+check(
+  "hotdeal 저장 값 확인",
+  hotdealRow.board === "hotdeal" &&
+    hotdealRow.price_label === "12,900원 · 무료배송" &&
+    String(hotdealRow.deal_url).startsWith("https://ko.aliexpress.com/") &&
+    String(hotdealRow.video_url).includes("youtube.com"),
+  JSON.stringify(hotdealRow),
+);
+const emptyFields = await count(
+  `select public.create_post('hotdeal','링크 없는 핫딜','본문입니다','딜헌터','1234','','') as id`,
+);
+const emptyRow = await count(`select deal_url, price_label, video_url from public.posts where id = '${emptyFields.id}'`);
+check(
+  "빈 딜 링크·가격은 null 로 저장",
+  emptyRow.deal_url === null && emptyRow.price_label === null && emptyRow.video_url === null,
+  JSON.stringify(emptyRow),
+);
+let badUrl = false;
+try {
+  await db.query(`select public.create_post('hotdeal','x','y','n','1234','javascript:alert(1)','')`);
+} catch {
+  badUrl = true;
+}
+check("create_post: http(s) 아닌 링크 거부", badUrl);
+let badBoard = false;
+try {
+  await db.query(`select public.create_post('hotdeal2','x','y','n','1234')`);
+} catch {
+  badBoard = true;
+}
+check("create_post: 없는 게시판 거부", badBoard);
+// 테스트로 만든 hotdeal 글은 뒤 검사(글 수)에 영향이 없도록 삭제
+for (const id of [hotdeal.id, emptyFields.id]) {
+  await db.query(`select public.delete_post('${id}','1234')`);
+}
+const afterCleanup = await count(
+  `select count(*)::int as n from public.posts where board = 'hotdeal'`,
+);
+check("테스트로 만든 핫딜 글 정리", afterCleanup.n === 0, `hotdeal rows=${afterCleanup.n}`);
+
 const vote1 = await count(`select public.cast_vote('${postId}','token-aaaa1111','up') as r`);
 check("cast_vote 추천", vote1.r.status === "ok" && vote1.r.recommend_count === 1, JSON.stringify(vote1.r));
 const vote2 = await count(`select public.cast_vote('${postId}','token-aaaa1111','up') as r`);

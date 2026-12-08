@@ -22,7 +22,7 @@ create extension if not exists pgcrypto with schema extensions;
 -- ---------------------------------------------------------------------
 create table if not exists public.posts (
   id              uuid primary key default gen_random_uuid(),
-  board           text        not null check (board in ('free', 'travel', 'direct', 'finance', 'life')),
+  board           text        not null check (board in ('free', 'travel', 'direct', 'hotdeal', 'finance', 'life')),
   title           text        not null check (char_length(title) between 2 and 120),
   content         text        not null check (char_length(content) between 2 and 20000),
   nickname        text        not null check (char_length(nickname) between 1 and 20),
@@ -33,6 +33,11 @@ create table if not exists public.posts (
   comment_count   integer     not null default 0 check (comment_count >= 0),
   report_count    integer     not null default 0 check (report_count >= 0),
   blinded         boolean     not null default false,
+  -- 직구·핫딜 게시판용 (선택)
+  deal_url        text        check (deal_url is null or (char_length(deal_url) between 8 and 500 and deal_url ~* '^https?://')),
+  price_label     text        check (price_label is null or char_length(price_label) between 1 and 60),
+  -- 동영상 첨부 (선택 · 유튜브·틱톡·MP4 링크)
+  video_url       text        check (video_url is null or (char_length(video_url) between 8 and 500 and video_url ~* '^https?://')),
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
@@ -144,7 +149,8 @@ revoke all on public.reports  from anon, authenticated;
 
 -- 필요한 컬럼만 SELECT 허용 (password_hash 는 제외)
 grant select (id, board, title, content, nickname, view_count, recommend_count,
-              downvote_count, comment_count, report_count, blinded, created_at, updated_at)
+              downvote_count, comment_count, report_count, blinded, deal_url, price_label,
+              video_url, created_at, updated_at)
   on public.posts to anon, authenticated;
 
 grant select (id, post_id, nickname, content, blinded, created_at)
@@ -154,11 +160,14 @@ grant select (id, post_id, nickname, content, blinded, created_at)
 -- 4. RPC 함수 (모든 쓰기는 여기로만)
 -- ---------------------------------------------------------------------
 create or replace function public.create_post(
-  p_board    text,
-  p_title    text,
-  p_content  text,
-  p_nickname text,
-  p_password text
+  p_board       text,
+  p_title       text,
+  p_content     text,
+  p_nickname    text,
+  p_password    text,
+  p_deal_url    text default null,
+  p_price_label text default null,
+  p_video_url   text default null
 )
 returns uuid
 language plpgsql
@@ -166,9 +175,12 @@ security definer
 set search_path = public
 as $$
 declare
-  v_id uuid;
+  v_id          uuid;
+  v_deal_url    text := nullif(btrim(coalesce(p_deal_url, '')), '');
+  v_price_label text := nullif(btrim(coalesce(p_price_label, '')), '');
+  v_video_url   text := nullif(btrim(coalesce(p_video_url, '')), '');
 begin
-  if p_board not in ('free', 'travel', 'direct', 'finance', 'life') then
+  if p_board not in ('free', 'travel', 'direct', 'hotdeal', 'finance', 'life') then
     raise exception '게시판 값이 올바르지 않습니다.';
   end if;
   if char_length(btrim(coalesce(p_title, ''))) < 2 then
@@ -180,6 +192,9 @@ begin
   if char_length(btrim(coalesce(p_content, ''))) < 2 then
     raise exception '내용을 2자 이상 입력해 주세요.';
   end if;
+  if char_length(btrim(coalesce(p_content, ''))) > 20000 then
+    raise exception '내용은 20,000자 이내로 입력해 주세요.';
+  end if;
   if char_length(btrim(coalesce(p_nickname, ''))) < 1 then
     raise exception '닉네임을 입력해 주세요.';
   end if;
@@ -187,13 +202,26 @@ begin
     raise exception '글 비밀번호는 숫자 4자리입니다.';
   end if;
 
-  insert into public.posts (board, title, content, nickname, password_hash)
+  if v_deal_url is not null and (char_length(v_deal_url) > 500 or v_deal_url !~* '^https?://') then
+    raise exception '직구 링크는 http:// 또는 https:// 주소만 쓸 수 있습니다.';
+  end if;
+  if v_price_label is not null and char_length(v_price_label) > 60 then
+    raise exception '가격 표기는 60자 이내로 입력해 주세요.';
+  end if;
+  if v_video_url is not null and (char_length(v_video_url) > 500 or v_video_url !~* '^https?://') then
+    raise exception '동영상 링크는 http:// 또는 https:// 주소만 쓸 수 있습니다.';
+  end if;
+
+  insert into public.posts (board, title, content, nickname, password_hash, deal_url, price_label, video_url)
   values (
     p_board,
     btrim(p_title),
     btrim(p_content),
     left(btrim(p_nickname), 20),
-    extensions.crypt(p_password, extensions.gen_salt('bf'))
+    extensions.crypt(p_password, extensions.gen_salt('bf')),
+    v_deal_url,
+    v_price_label,
+    v_video_url
   )
   returning id into v_id;
 
@@ -402,7 +430,7 @@ end;
 $$;
 
 -- 함수 실행 권한: anon/authenticated 만 (PUBLIC 전체 공개 금지)
-revoke all on function public.create_post(text, text, text, text, text)   from public;
+revoke all on function public.create_post(text, text, text, text, text, text, text, text) from public;
 revoke all on function public.delete_post(uuid, text)                      from public;
 revoke all on function public.increment_view(uuid)                         from public;
 revoke all on function public.cast_vote(uuid, text, text)                  from public;
@@ -410,7 +438,8 @@ revoke all on function public.report_post(uuid, text, text)                from 
 revoke all on function public.create_comment(uuid, text, text, text)       from public;
 revoke all on function public.delete_comment(uuid, text)                   from public;
 
-grant execute on function public.create_post(text, text, text, text, text) to anon, authenticated, service_role;
+grant execute on function public.create_post(text, text, text, text, text, text, text, text)
+  to anon, authenticated, service_role;
 grant execute on function public.delete_post(uuid, text)                    to anon, authenticated, service_role;
 grant execute on function public.increment_view(uuid)                       to anon, authenticated, service_role;
 grant execute on function public.cast_vote(uuid, text, text)                to anon, authenticated, service_role;

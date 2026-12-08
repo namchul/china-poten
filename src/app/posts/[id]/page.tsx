@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStore } from "@/lib/store";
-import { boardLabel } from "@/lib/constants";
-import { formatCount, formatDateTime, formatRelative } from "@/lib/format";
+import { boardLabel } from "@/lib/constants";import { formatCount, formatDateTime, formatRelative } from "@/lib/format";
 import PostInteractions from "@/components/PostInteractions";
 import CommentSection from "@/components/CommentSection";
 import ViewCounter from "@/components/ViewCounter";
+import VideoEmbed from "@/components/VideoEmbed";
+import DealBox from "@/components/DealBox";
+import AdSlot from "@/components/AdSlot";
 
 export const dynamic = "force-dynamic";
 
@@ -18,16 +20,36 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   try {
     const post = await getStore().getPost(id);
-    if (!post) return { title: "글을 찾을 수 없습니다" };
+    if (!post) return { title: "글을 찾을 수 없습니다", robots: { index: false, follow: false } };
+
+    const plain = post.content.replace(/\s+/g, " ").trim();
+    const summary = plain.length > 150 ? `${plain.slice(0, 150)}…` : plain;
+    const pricePrefix = post.price_label ? `${post.price_label} · ` : "";
+    const description = `${pricePrefix}${summary}`;
+    const url = `/posts/${post.id}`;
+
     return {
       title: post.title,
-      description: post.content.slice(0, 150).replace(/\s+/g, " "),
+      description,
+      keywords: [boardLabel(post.board), "중국", "차이나포텐", ...post.title.split(/\s+/).slice(0, 6)].filter(Boolean),
+      alternates: { canonical: url },
       openGraph: {
         type: "article",
+        url,
+        siteName: "차이나포텐",
+        locale: "ko_KR",
         title: post.title,
-        description: post.content.slice(0, 150).replace(/\s+/g, " "),
+        description,
         publishedTime: post.created_at,
+        authors: [post.nickname],
+        section: boardLabel(post.board),
       },
+      twitter: {
+        card: "summary",
+        title: post.title,
+        description,
+      },
+      robots: { index: true, follow: true },
     };
   } catch {
     return { title: "차이나포텐" };
@@ -88,6 +110,13 @@ export default async function PostPage({ params }: Params) {
           {post.content}
         </div>
 
+        {post.video_url || post.deal_url || post.price_label ? (
+          <div className="px-4 pb-5 pc:px-6">
+            <VideoEmbed url={post.video_url} />
+            <DealBox priceLabel={post.price_label} dealUrl={post.deal_url} />
+          </div>
+        ) : null}
+
         <PostInteractions
           postId={post.id}
           board={post.board}
@@ -96,6 +125,8 @@ export default async function PostPage({ params }: Params) {
           reportCount={post.report_count}
         />
       </article>
+
+      <AdSlot position="bottom" />
 
       <CommentSection postId={post.id} comments={comments} />
 
