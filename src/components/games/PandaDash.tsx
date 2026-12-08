@@ -591,16 +591,16 @@ function render(ctx: CanvasRenderingContext2D, g: GameState, best: number, t: nu
 
   ctx.restore();
 
-  // HUD
+  // HUD (일시정지 버튼과 겹치지 않도록 점수는 조금 아래에 그린다)
   ctx.font = "900 40px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
   ctx.textAlign = "right";
   ctx.textBaseline = "alphabetic";
   ctx.lineWidth = 6;
   ctx.strokeStyle = "rgba(255,255,255,0.9)";
   const scoreText = String(Math.floor(g.score));
-  ctx.strokeText(scoreText, WORLD_W - 28, 62);
+  ctx.strokeText(scoreText, WORLD_W - 30, 96);
   ctx.fillStyle = "#243b6b";
-  ctx.fillText(scoreText, WORLD_W - 28, 62);
+  ctx.fillText(scoreText, WORLD_W - 30, 96);
 
   ctx.textAlign = "left";
   ctx.font = "700 18px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
