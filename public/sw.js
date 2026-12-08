@@ -2,7 +2,7 @@
  * /games 페이지를 한 번 열면 인터넷 없이도 미니게임을 즐길 수 있게 한다.
  * 적용 범위(scope)는 /games 로 한정해 사이트의 나머지 페이지에는 영향을 주지 않는다.
  */
-const VERSION = "cp-games-v2";
+const VERSION = "cp-games-v3";
 const CACHE = `china-poten-${VERSION}`;
 const GAME_PAGE = "/games";
 
@@ -113,6 +113,8 @@ async function serveGamePage(event, request) {
       if (response && response.ok) {
         try {
           await cache.put(request, response.clone());
+          // 쿼리가 붙은 주소로 들어와도 오프라인용 대표 주소(/games)를 항상 최신으로 유지한다.
+          if (isNavigation) await cache.put(GAME_PAGE, response.clone());
         } catch (error) {
           /* 일부 응답은 캐시할 수 없다 */
         }
