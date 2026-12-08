@@ -26,9 +26,9 @@ export default function AdSlot({
   className?: string;
 }) {
   const client = adsenseClient();
+  const slot = client ? adsenseSlot(position) : "";
 
-  if (client) {
-    const slot = adsenseSlot(position);
+  if (client && slot) {
     return (
       <aside
         aria-label={LABEL[position]}
@@ -38,7 +38,7 @@ export default function AdSlot({
           className="adsbygoogle block w-full"
           style={{ display: "block" }}
           data-ad-client={client}
-          data-ad-slot={slot || undefined}
+          data-ad-slot={slot}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />

@@ -8,7 +8,8 @@
  * 값이 없을 때 <ins> 를 그리면 애드센스가 "빈 광고" 로 잡아 승인에 불리하므로 이렇게 나눈다.
  */
 
-const RAW_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "").trim();
+const DEFAULT_CLIENT = "ca-pub-3759470789709783";
+const RAW_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? DEFAULT_CLIENT).trim();
 
 export type AdPosition = "top" | "bottom" | "sidebar";
 

@@ -9,6 +9,13 @@ export const SITE_TAGLINE = "중국 여행·직구·증시, 한국인이 모이�
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://china-poten.vercel.app").replace(/\/$/, "");
 
+/**
+ * 구글 서치콘솔 소유 확인 코드 (meta name="google-site-verification").
+ * 검색엔진 등록 때 발급받은 값. 환경변수로 덮어쓸 수 있다.
+ */
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "vYeek62odt5M8ZGczzviTpFHZ9-liFlVE-Rt9IMaAqU";
+
 /** 문의·광고·제휴 연락처 (about 페이지와 푸터에 노출) */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "chlskacjf102@naver.com";
 
