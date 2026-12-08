@@ -6,7 +6,7 @@ import BoardTabs from "@/components/BoardTabs";
 import SiteFooter from "@/components/SiteFooter";
 import DemoBanner from "@/components/DemoBanner";
 import BgmPlayer from "@/components/BgmPlayer";
-import { SITE_NAME, SITE_URL, GOOGLE_SITE_VERIFICATION } from "@/lib/constants";
+import { SITE_NAME, SITE_URL, GOOGLE_SITE_VERIFICATION, NAVER_SITE_VERIFICATION } from "@/lib/constants";
 import { adsenseClient } from "@/lib/adsense";
 
 export const metadata: Metadata = {
@@ -38,7 +38,10 @@ export const metadata: Metadata = {
     locale: "ko_KR",
   },
   robots: { index: true, follow: true },
-  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
+  verification: {
+    ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
+    other: { "naver-site-verification": NAVER_SITE_VERIFICATION },
+  },
 };
 
 export const viewport: Viewport = {

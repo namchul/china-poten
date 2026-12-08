@@ -16,6 +16,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://china-pote
 export const GOOGLE_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "vYeek62odt5M8ZGczzviTpFHZ9-liFlVE-Rt9IMaAqU";
 
+/**
+ * 네이버 서치어드바이저 소유 확인 코드 (meta name="naver-site-verification").
+ */
+export const NAVER_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ?? "df5d01d0c93adde3a7dbe841f7f73f00dd915385";
+
 /** 문의·광고·제휴 연락처 (about 페이지와 푸터에 노출) */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "chlskacjf102@naver.com";
 
