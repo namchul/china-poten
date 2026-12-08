@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const SRC = "/audio/china-poten-bgm.mp3";
-const VOLUME_KEY = "cp_bgm_volume";
+const VOLUME_KEY = "cp_bgm_volume_v2";
 const DEFAULT_VOLUME = 0.22;
 
 /**
@@ -20,8 +20,10 @@ export default function BgmPlayer() {
 
   useEffect(() => {
     try {
-      const saved = Number(window.localStorage.getItem(VOLUME_KEY));
-      if (Number.isFinite(saved) && saved >= 0 && saved <= 1) setVolume(saved);
+      const raw = window.localStorage.getItem(VOLUME_KEY);
+      if (raw === null) return; // 저장된 값이 없으면 기본 볼륨 유지 (Number(null) === 0 방지)
+      const saved = Number(raw);
+      if (Number.isFinite(saved) && saved > 0 && saved <= 1) setVolume(saved);
     } catch {
       /* 저장값을 못 읽으면 기본 볼륨 */
     }
@@ -42,7 +44,9 @@ export default function BgmPlayer() {
     if (audio.paused) {
       try {
         audio.volume = volume;
+        if (audio.readyState === 0) audio.load();
         await audio.play();
+        setFailed(false);
       } catch {
         setFailed(true);
       }
@@ -57,7 +61,7 @@ export default function BgmPlayer() {
         ref={audioRef}
         src={SRC}
         loop
-        preload="none"
+        preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
