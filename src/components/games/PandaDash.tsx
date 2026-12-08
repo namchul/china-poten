@@ -800,7 +800,11 @@ export default function PandaDash({ active }: { active: boolean }) {
       >
         <canvas
           ref={canvasRef}
-          className="block w-full touch-none select-none"
+          className={[
+            "block w-full select-none",
+            // 플레이 중에만 터치 스크롤을 막는다 (대기/결과 화면에서는 페이지 스크롤이 되도록)
+            phase === "running" ? "touch-none" : "touch-pan-y",
+          ].join(" ")}
           onPointerDown={(event) => {
             event.preventDefault();
             onJump();
