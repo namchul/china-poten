@@ -37,6 +37,8 @@ export default function GamesHub() {
   const [tab, setTab] = useState<TabKey>("panda");
   const [farmMounted, setFarmMounted] = useState(false);
   const [swState, setSwState] = useState<SwState>("idle");
+  const [cached, setCached] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [online, setOnline] = useState(true);
 
   useEffect(() => {
@@ -55,6 +57,16 @@ export default function GamesHub() {
     };
   }, []);
 
+  // 서비스 워커가 게임 파일 캐시를 마치면 알려 준다.
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === "GAME_CACHED") setCached(true);
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+    return () => navigator.serviceWorker.removeEventListener("message", onMessage);
+  }, []);
+
   // 서비스 워커 등록 + 현재 페이지 리소스 캐시 → 한 번만 열면 오프라인에서도 플레이 가능
   useEffect(() => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
@@ -63,6 +75,7 @@ export default function GamesHub() {
     }
 
     let cancelled = false;
+    const after = (ms: number) => new Promise<null>((resolve) => window.setTimeout(() => resolve(null), ms));
 
     const pushCache = async (registration: ServiceWorkerRegistration | null) => {
       try {
@@ -76,12 +89,23 @@ export default function GamesHub() {
 
     const boot = async () => {
       try {
-        const registration = await navigator.serviceWorker.register("/sw.js", {
-          scope: "/",
-          updateViaCache: "none",
-        });
-        await navigator.serviceWorker.ready;
+        setSwState("idle");
+        const registration = await Promise.race([
+          navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }),
+          after(12_000),
+        ]);
         if (cancelled) return;
+        if (!registration) {
+          // 브라우저가 서비스 워커를 막고 있거나 등록이 응답하지 않는 경우
+          setSwState("error");
+          return;
+        }
+        const ready = await Promise.race([navigator.serviceWorker.ready.then(() => true), after(10_000)]);
+        if (cancelled) return;
+        if (!ready) {
+          setSwState("error");
+          return;
+        }
         setSwState("ready");
         await pushCache(registration);
       } catch {
@@ -103,7 +127,7 @@ export default function GamesHub() {
       cancelled = true;
       window.removeEventListener("load", onLoad);
     };
-  }, []);
+  }, [retryKey]);
 
   const tabs: { key: TabKey; label: string; sub: string }[] = [
     { key: "panda", label: "🐼 판다 대시", sub: "점프 러너" },
@@ -115,21 +139,39 @@ export default function GamesHub() {
       <div
         className={[
           "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-3 py-2 text-[11.5px] font-semibold",
-          swState === "ready"
+          swState === "ready" && cached
             ? "border-[#c8e6d0] bg-[#eefaf0] text-[#25663a] dark:border-[#2c4a35] dark:bg-[#16241a] dark:text-[#9fe0b2]"
-            : "border-[#e4e7eb] bg-white text-[#6b7482] dark:border-[#252b33] dark:bg-[#171b21] dark:text-[#9aa5b2]",
+            : swState === "error" || swState === "unsupported"
+              ? "border-[#f0d7c0] bg-[#fff8ef] text-[#a8621b] dark:border-[#4a3a26] dark:bg-[#241d14] dark:text-[#f0c48a]"
+              : "border-[#e4e7eb] bg-white text-[#6b7482] dark:border-[#252b33] dark:bg-[#171b21] dark:text-[#9aa5b2]",
         ].join(" ")}
       >
-        <span aria-hidden>{swState === "ready" ? "📶" : "⏳"}</span>
-        <span>
-          {swState === "ready"
-            ? "오프라인 저장 완료 — 인터넷이 끊겨도 두 게임 모두 플레이됩니다"
-            : swState === "unsupported"
-              ? "이 브라우저는 오프라인 저장을 지원하지 않아요 (온라인에서만 플레이)"
-              : swState === "error"
-                ? "오프라인 저장을 준비하지 못했어요. 새로고침하면 다시 시도합니다"
-                : "오프라인 저장을 준비하는 중…"}
+        <span aria-hidden>
+          {swState === "ready" && cached ? "📶" : swState === "error" || swState === "unsupported" ? "⚠️" : "⏳"}
         </span>
+        <span className="flex-1">
+          {swState === "unsupported"
+            ? "이 브라우저는 오프라인 저장을 지원하지 않아요 (온라인에서만 플레이)"
+            : swState === "error"
+              ? "오프라인 저장을 준비하지 못했어요. 브라우저가 서비스 워커를 막고 있거나 네트워크가 불안정할 수 있어요."
+              : swState === "ready" && cached
+                ? "오프라인 저장 완료 — 인터넷이 끊겨도 두 게임 모두 플레이됩니다"
+                : swState === "ready"
+                  ? "오프라인 준비됨 · 게임 파일을 캐시하는 중…"
+                  : "오프라인 저장을 준비하는 중…"}
+        </span>
+        {swState === "error" ? (
+          <button
+            type="button"
+            onClick={() => {
+              setCached(false);
+              setRetryKey((value) => value + 1);
+            }}
+            className="rounded border border-current px-2 py-0.5 text-[10.5px] font-bold"
+          >
+            다시 시도
+          </button>
+        ) : null}
         {!online ? (
           <span className="ml-auto rounded bg-[#243b6b] px-2 py-0.5 text-[10.5px] font-bold text-white">
             오프라인 모드

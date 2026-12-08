@@ -279,30 +279,42 @@ function drawCloud(ctx: CanvasRenderingContext2D, c: Cloud) {
 }
 
 function drawBamboo(ctx: CanvasRenderingContext2D, o: Obstacle) {
-  const grad = ctx.createLinearGradient(o.x, 0, o.x + o.w, 0);
-  grad.addColorStop(0, "#2c7a48");
-  grad.addColorStop(0.42, "#5cb977");
-  grad.addColorStop(1, "#256b3e");
-  ctx.fillStyle = grad;
-  ctx.fillRect(o.x, o.y, o.w, o.h);
+  // 대나무 2~3대를 묶어 그려 장애물이 대나무 숲처럼 보이게 한다.
+  const stalks = o.w > 36 ? 3 : 2;
+  const gap = o.w / stalks;
 
-  ctx.strokeStyle = "rgba(20,64,38,0.45)";
-  ctx.lineWidth = 2;
-  for (let y = o.y + 16; y < o.y + o.h - 4; y += 20) {
-    ctx.beginPath();
-    ctx.moveTo(o.x + 1, y);
-    ctx.lineTo(o.x + o.w - 1, y);
-    ctx.stroke();
-  }
+  for (let i = 0; i < stalks; i += 1) {
+    const x = o.x + i * gap + 1;
+    const w = Math.max(9, gap - 4);
+    const top = o.y + (i % 2) * 8;
+    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0, "#2c7a48");
+    grad.addColorStop(0.42, "#63c07f");
+    grad.addColorStop(1, "#24693c");
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, top, w, o.y + o.h - top);
 
-  // 잎
-  ctx.fillStyle = "#3f9d5a";
-  for (const dir of [-1, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(o.x + o.w / 2, o.y + 6);
-    ctx.quadraticCurveTo(o.x + o.w / 2 + dir * 26, o.y - 10, o.x + o.w / 2 + dir * 34, o.y + 4);
-    ctx.quadraticCurveTo(o.x + o.w / 2 + dir * 18, o.y + 8, o.x + o.w / 2, o.y + 6);
-    ctx.fill();
+    ctx.strokeStyle = "rgba(20,64,38,0.4)";
+    ctx.lineWidth = 1.6;
+    for (let y = top + 18; y < o.y + o.h - 3; y += 22) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w, y);
+      ctx.stroke();
+    }
+
+    // 잎
+    ctx.fillStyle = "#3f9d5a";
+    for (const dir of [-1, 1]) {
+      for (let k = 0; k < 2; k += 1) {
+        const ly = top + 4 + k * 22;
+        ctx.beginPath();
+        ctx.moveTo(x + w / 2, ly);
+        ctx.quadraticCurveTo(x + w / 2 + dir * 20, ly - 14, x + w / 2 + dir * 30, ly - 2);
+        ctx.quadraticCurveTo(x + w / 2 + dir * 16, ly + 3, x + w / 2, ly);
+        ctx.fill();
+      }
+    }
   }
 }
 
@@ -528,10 +540,21 @@ function render(ctx: CanvasRenderingContext2D, g: GameState, best: number, t: nu
   for (let i = 0; i < 14; i += 1) {
     const baseX = ((i * 96 - g.scroll * 0.35) % (WORLD_W + 200) + WORLD_W + 200) % (WORLD_W + 200) - 100;
     const hh = 150 + ((i * 47) % 90);
-    ctx.fillRect(baseX, GROUND_Y - hh, 9, hh);
-    ctx.beginPath();
-    ctx.ellipse(baseX + 16, GROUND_Y - hh + 22, 20, 7, -0.4, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(baseX, GROUND_Y - hh, 8, hh);
+    for (let k = 0; k < 3; k += 1) {
+      const ly = GROUND_Y - hh + 22 + k * 30;
+      const dir = k % 2 === 0 ? 1 : -1;
+      ctx.beginPath();
+      ctx.moveTo(baseX + 4, ly);
+      ctx.quadraticCurveTo(baseX + 4 + dir * 16, ly - 12, baseX + 4 + dir * 26, ly - 1);
+      ctx.quadraticCurveTo(baseX + 4 + dir * 14, ly + 4, baseX + 4, ly);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(baseX + 4, ly + 6);
+      ctx.quadraticCurveTo(baseX + 4 - dir * 14, ly - 4, baseX + 4 - dir * 22, ly + 7);
+      ctx.quadraticCurveTo(baseX + 4 - dir * 12, ly + 11, baseX + 4, ly + 6);
+      ctx.fill();
+    }
   }
 
   // 땅
