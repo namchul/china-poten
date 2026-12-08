@@ -2,7 +2,7 @@
  * /games 페이지를 한 번 열면 인터넷 없이도 미니게임을 즐길 수 있게 한다.
  * 적용 범위(scope)는 /games 로 한정해 사이트의 나머지 페이지에는 영향을 주지 않는다.
  */
-const VERSION = "cp-games-v3";
+const VERSION = "cp-games-v4";
 const CACHE = `china-poten-${VERSION}`;
 const GAME_PAGE = "/games";
 
@@ -98,38 +98,34 @@ async function cacheFirst(request) {
 }
 
 /**
- * 게임 페이지(문서·RSC 요청)는 "캐시 먼저, 백그라운드 갱신".
- * 오프라인이거나 네트워크가 느려도 즉시 열리고, 온라인일 때 조용히 최신본으로 바뀐다.
+ * 게임 페이지(문서·RSC 요청)는 네트워크 우선, 실패/지연 시 저장본.
+ * 새 배포가 나온 직후에는 항상 최신 HTML을 받아야 하므로(옛 청크와 섞이면 화면이 깨질 수 있다)
+ * 온라인일 때는 캐시보다 네트워크를 먼저 본다. 응답이 늦으면 2.5초 뒤 캐시로 넘어간다.
  */
-async function serveGamePage(event, request) {
+async function serveGamePage(request) {
   const cache = await caches.open(CACHE);
   const isNavigation = request.mode === "navigate";
   const cached = isNavigation
     ? (await cache.match(GAME_PAGE)) || (await cache.match(request, { ignoreSearch: true }))
     : await cache.match(request);
 
-  const revalidate = fetchWithTimeout(request, NETWORK_TIMEOUT)
-    .then(async (response) => {
-      if (response && response.ok) {
-        try {
-          await cache.put(request, response.clone());
-          // 쿼리가 붙은 주소로 들어와도 오프라인용 대표 주소(/games)를 항상 최신으로 유지한다.
-          if (isNavigation) await cache.put(GAME_PAGE, response.clone());
-        } catch (error) {
-          /* 일부 응답은 캐시할 수 없다 */
-        }
+  try {
+    const response = await fetchWithTimeout(request, cached ? 2500 : 8000);
+    if (response && response.ok) {
+      try {
+        await cache.put(request, response.clone());
+        // 쿼리가 붙은 주소로 들어와도 오프라인용 대표 주소(/games)를 항상 최신으로 유지한다.
+        if (isNavigation) await cache.put(GAME_PAGE, response.clone());
+      } catch (error) {
+        /* 일부 응답은 캐시할 수 없다 */
       }
-      return response;
-    })
-    .catch(() => null);
-
-  if (cached) {
-    event.waitUntil(revalidate.catch(() => null));
-    return cached;
+    }
+    if (response) return response;
+  } catch (error) {
+    /* 네트워크 실패 → 아래 캐시로 */
   }
 
-  const fresh = await revalidate;
-  if (fresh) return fresh;
+  if (cached) return cached;
 
   if (isNavigation) {
     const fallback = await cache.match(GAME_PAGE);
@@ -156,7 +152,7 @@ self.addEventListener("fetch", (event) => {
   if (!isSameOrigin(url)) return;
 
   if (url.pathname === GAME_PAGE || url.pathname === `${GAME_PAGE}/`) {
-    event.respondWith(serveGamePage(event, request));
+    event.respondWith(serveGamePage(request));
     return;
   }
 
