@@ -18,6 +18,25 @@ export default function Header() {
         </div>
 
         <div className="ml-auto flex items-center gap-1.5">
+          <div className="flex items-center text-[12px] font-semibold">
+            <Link
+              href="/en"
+              hrefLang="en"
+              aria-label="English version"
+              className="rounded px-1.5 py-1 text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              <span className="sm:hidden">EN</span>
+              <span className="hidden sm:inline">English</span>
+            </Link>
+            <Link
+              href="/zh"
+              hrefLang="zh-Hans"
+              aria-label="中文版"
+              className="rounded px-1.5 py-1 text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              中文
+            </Link>
+          </div>
           <ThemeToggle />
           <Link
             href="/games"

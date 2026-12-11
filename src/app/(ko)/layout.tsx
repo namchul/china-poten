@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import "./globals.css";
+import "../globals.css";
 import Header from "@/components/Header";
 import BoardTabs from "@/components/BoardTabs";
 import SiteFooter from "@/components/SiteFooter";

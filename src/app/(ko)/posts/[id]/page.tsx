@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStore } from "@/lib/store";
 import { boardLabel } from "@/lib/constants";import { formatCount, formatDateTime, formatRelative } from "@/lib/format";
+import { hasTranslation, postLanguageAlternates } from "@/lib/i18n";
 import PostInteractions from "@/components/PostInteractions";
 import CommentSection from "@/components/CommentSection";
 import ViewCounter from "@/components/ViewCounter";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: post.title,
       description,
       keywords: [boardLabel(post.board), "중국", "차이나포텐", ...post.title.split(/\s+/).slice(0, 6)].filter(Boolean),
-      alternates: { canonical: url },
+      alternates: { canonical: url, languages: postLanguageAlternates(post.id) },
       openGraph: {
         type: "article",
         url,
@@ -67,13 +68,36 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <div className="mx-auto max-w-[860px] space-y-4">
-      <div className="flex items-center justify-between text-[12px]">
-        <Link
-          href={post.board ? `/?board=${post.board}` : "/"}
-          className="font-medium text-[#5f6873] hover:text-navy hover:underline dark:text-[#9aa5b2] dark:hover:text-[#8ab4ff]"
-        >
-          ← {boardLabel(post.board)} 목록
-        </Link>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+        <div className="flex items-center gap-1.5">
+          <Link
+            href={post.board ? `/?board=${post.board}` : "/"}
+            className="font-medium text-[#5f6873] hover:text-navy hover:underline dark:text-[#9aa5b2] dark:hover:text-[#8ab4ff]"
+          >
+            ← {boardLabel(post.board)} 목록
+          </Link>
+          <span aria-hidden className="text-[#c3c9d1] dark:text-[#4a5361]">
+            |
+          </span>
+          {hasTranslation("en", post.id) ? (
+            <Link
+              href={`/en/posts/${post.id}`}
+              hrefLang="en"
+              className="rounded px-1 py-0.5 font-semibold text-[#5f6873] hover:bg-[#f1f3f6] hover:text-navy dark:text-[#9aa5b2] dark:hover:bg-[#1e242b] dark:hover:text-[#8ab4ff]"
+            >
+              English
+            </Link>
+          ) : null}
+          {hasTranslation("zh", post.id) ? (
+            <Link
+              href={`/zh/posts/${post.id}`}
+              hrefLang="zh-Hans"
+              className="rounded px-1 py-0.5 font-semibold text-[#5f6873] hover:bg-[#f1f3f6] hover:text-navy dark:text-[#9aa5b2] dark:hover:bg-[#1e242b] dark:hover:text-[#8ab4ff]"
+            >
+              中文
+            </Link>
+          ) : null}
+        </div>
         <span className="text-[11.5px] text-[#a3abb6] dark:text-[#6b7683]">{formatDateTime(post.created_at)}</span>
       </div>
 

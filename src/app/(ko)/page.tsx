@@ -20,6 +20,7 @@ import SponsorBanner from "@/components/SponsorBanner";
 import ChinaWeather from "@/components/ChinaWeather";
 import { getChinaWeather } from "@/lib/china-weather";
 import { getExchangeRates } from "@/lib/exchange";
+import { HOME_ALTERNATES } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +59,7 @@ export async function generateMetadata({
     title: isDefault ? { absolute: "차이나포텐 - 중국 여행·직구·증시 커뮤니티" } : name,
     description,
     keywords: (BOARD_KEYWORDS[board] ?? BOARD_KEYWORDS.all).split(", "),
-    alternates: { canonical: isDefault ? "/" : `/?board=${board}` },
+    alternates: isDefault ? { canonical: "/", languages: HOME_ALTERNATES } : { canonical: `/?board=${board}` },
     openGraph: {
       type: "website",
       siteName: "차이나포텐",
