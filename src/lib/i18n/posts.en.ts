@@ -444,4 +444,46 @@ Opening the sale page in the app shows codes and coupons together. I will leave 
 
 Prices, stock and remaining code quantities change often, so check the final payment screen. This post is not affiliated with any seller and summarises only publicly announced sale information.`,
   },
+  "433345b9-d471-4c7f-aadd-eab3577d6967": {
+    title: "China's $1.16T Trade Surplus Driven by Chip Prices",
+    summary: "China's cumulative trade surplus reached $1.15951 trillion in Jan-Nov 2026 as November exports rose 30.2% and imports surged 41.8%. Higher integrated-circuit unit prices, not volume, drove the gain while domestic retail sales grew just 0.4%.",
+    body: `November trade figures released by China's General Administration of Customs on December 8, 2026, have become the most cited Chinese economic numbers at year-end. This summary is cross-checked against Reuters, Yonhap News, Money Today, and Caixin reports as of December 11, 2026. In short, China is approaching a record annual trade surplus, driven not by consumer demand but by AI semiconductor prices.
+
+■ November Exports Up 30.2%, Imports Up 41.8%, Surplus $117.5B
+In dollar terms, November exports totaled $429.73 billion, up 30.2% year-on-year. Growth slowed from October's 35.2% and slightly missed the Reuters consensus forecast of 30.5%. Imports jumped 41.8% to $312.19 billion, beating both October (41.6%) and the 40.0% forecast, marking the steepest rise in over five years since May 2021.
+- November single-month trade surplus: $117.54 billion (October: $105.3 billion)
+- Jan-Nov cumulative surplus: $1.15951 trillion, up 7.8% year-on-year
+- About $30 billion shy of last year's full-year record ($1.18898 trillion)
+- Jan-Nov exports $4.21 trillion (+23.4%), imports $3.05 trillion (+30.2%)
+
+■ Unit Prices, Not Volume, Created the Surplus
+The standout figure is integrated circuits (semiconductors). Jan-Nov IC export value surged 112.1% year-on-year to $381.78 billion, while export volume rose only 3.1% over the same period. In November alone, export value climbed 122.1% while volume grew 2.4%. In other words, China did not ship twice as many chips—unit prices nearly doubled as AI data-center investment tightened memory supply.
+
+Rare earths moved in the same direction. Export volume fell 6.6%, yet export value jumped 55.9% as China's export controls restricted supply and pushed up prices. Meanwhile, November auto exports rose 46.7% while domestic auto sales fell 23.1%, showing weak home demand pushing supply abroad.
+
+■ Surging Imports Do Not Mean Domestic Recovery
+The 41.8% jump in imports should not be read as a revival in Chinese consumer spending. Bloomberg noted the surge stemmed from higher oil and metal prices, rising semiconductor costs, and gold demand. Crude oil import volume slipped 1.2%, while import value rose 74.7%—meaning China paid far more per barrel.
+
+Domestic indicators point the other way. China's October 2026 retail sales grew only 0.4%, and October youth unemployment stood at 17.2%. For a full year now, exports have carried growth while domestic demand stayed flat.
+
+■ Numbers for Korea: Exports to Korea +68.2%, Imports +105.2%
+In Reuters' November country breakdown, China posted a $14.1 billion trade deficit with South Korea. China's exports to South Korea grew 68.2%, while imports from South Korea surged 105.2% as higher chip prices doubled what China pays for Korean parts and equipment.
+- Exports to the US: +40.2%, surplus $33.0 billion
+- Exports to the EU: +24.6%, surplus $34.8 billion (monthly record high)
+- Exports to ASEAN: +44.6%
+
+For South Korea, higher semiconductor prices boost export figures, but those higher costs can pass through into Chinese manufacturing costs and consumer goods prices.
+
+■ Next Key Date: January 10, 2027
+The US-China trade truce expires on January 10, 2027. President Xi Jinping and US President Donald Trump are scheduled to meet in Miami on the sidelines of this month's G20—their fourth face-to-face meeting this year. The US has signaled tighter limits on semiconductor equipment sales and maintenance to China, while China holds rare earths as leverage. Since December 1, the EU has applied annual country quotas of 350,000 units on certain hybrid vehicles alongside existing countervailing duties on Chinese EVs.
+
+Goldman Sachs expects foreign pushback to slow rather than reverse China's export growth, while BNP Paribas forecasts exports will remain China's strongest growth engine in 2027. Barclays estimates China's 2026 full-year surplus could reach about $1.25 trillion.
+
+■ What These Numbers Mean for Readers
+First, overseas shoppers buying from China should watch exchange rates. Dollar-denominated export growth (23.4%) outpaced yuan-denominated growth (18.1%), showing the yuan strengthened against the dollar over the past year. Final KRW checkout totals on AliExpress, Temu, and 1688 can swing more on exchange rates than sticker prices, so check the won amount right before paying during year-end sales.
+
+Second, for Korean investors, these figures show chip prices are propping up China's exports. Today's 5.36% drop in the KOSPI also came from doubts over AI investment funding. If semiconductor unit prices turn down, both China's surplus and Korea's exports will feel the impact together.
+
+Third, China has made "expanding imports" and "trade balance" official policy goals for next year. With domestic demand weak, Beijing is not abandoning its manufacturing-led model, and concrete import measures will take shape at the Two Sessions in March 2027. Korean consumer and intermediate-goods exporters have until then to prepare.`,
+  },
 };
