@@ -37,7 +37,21 @@ export const metadata: Metadata = {
       "중국 여행·비자, 1688·직구, 알리페이·위챗페이, 중국 증시 정보를 나누는 공개 커뮤니티.",
     locale: "ko_KR",
   },
-  robots: { index: true, follow: true },
+  // 색인 허용 + 구글이 큰 이미지 미리보기·긴 스니펫을 쓸 수 있게 한다(디스커버·뉴스 노출에 유리).
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     ...(GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : {}),
     other: { "naver-site-verification": NAVER_SITE_VERIFICATION },

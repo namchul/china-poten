@@ -7,6 +7,8 @@ import WriteForm from "@/components/WriteForm";
 export const metadata: Metadata = {
   title: "글쓰기",
   description: "회원가입 없이 닉네임과 숫자 4자리 비밀번호로 차이나포텐에 글을 남깁니다.",
+  // 글쓰기 화면은 검색 결과에 보여 줄 본문이 없는 입력 폼이다. 색인 대신 링크 따라가기만 허용.
+  robots: { index: false, follow: true },
 };
 
 interface SearchParams {

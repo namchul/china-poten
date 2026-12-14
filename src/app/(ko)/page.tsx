@@ -6,6 +6,7 @@ import {
   PAGE_SIZE,
   POTEN_THRESHOLD,
   SEARCH_MAX,
+  SITE_URL,
   boardLabel,
   parseBoard,
   parseSort,
@@ -106,8 +107,41 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       "게시글을 불러오지 못했습니다. Supabase URL·anon 키 설정과 supabase/schema.sql 실행 여부를 확인해 주세요.";
   }
 
+  // 사이트 대표 구조화 데이터 — 검색엔진이 사이트·운영 주체·내부 검색을 이해하게 한다(기본 목록에서만).
+  const siteJsonLd =
+    board === "all" && !q
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: "차이나포텐",
+              inLanguage: "ko",
+              description:
+                "중국 여행·비자, 1688·직구·핫딜, 알리페이·위챗페이, 항셍테크 증시 정보를 나누는 공개 커뮤니티.",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
+              },
+            },
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "차이나포텐",
+              url: SITE_URL,
+            },
+          ],
+        }
+      : null;
+
   return (
     <div className="grid grid-cols-1 gap-4 pc:grid-cols-[minmax(0,1fr)_288px] pc:gap-6">
+      {siteJsonLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+      ) : null}
       <section className="min-w-0">
         <SponsorBanner variant="wide" />
         <ChinaWeather data={weather} variant="strip" className="mt-3" />

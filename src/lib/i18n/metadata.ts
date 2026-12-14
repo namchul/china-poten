@@ -11,6 +11,22 @@ import {
   type Locale,
 } from "./index";
 
+/** 색인 허용 + 큰 이미지·긴 스니펫 허용(디스커버·뉴스 노출에 유리). */
+const ROBOTS: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  "max-image-preview": "large",
+  "max-snippet": -1,
+  "max-video-preview": -1,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
+};
+
 /** 로케일 홈(/en, /zh) 메타데이터. 홈끼리 hreflang으로 묶는다. */
 export function localeHomeMetadata(locale: Locale): Metadata {
   const dict = dictionary(locale);
@@ -28,7 +44,7 @@ export function localeHomeMetadata(locale: Locale): Metadata {
       description: dict.metaDescription,
     },
     twitter: { card: "summary", title: dict.metaTitle, description: dict.metaDescription },
-    robots: { index: true, follow: true },
+    robots: ROBOTS,
   };
 }
 
@@ -58,6 +74,6 @@ export function localePostMetadata(locale: Locale, id: string): Metadata {
     },
     twitter: { card: "summary", title: translation.title, description: translation.summary },
     other: { "content-language": HREFLANG[locale] },
-    robots: { index: true, follow: true },
+    robots: ROBOTS,
   };
 }
