@@ -486,4 +486,410 @@ Second, for Korean investors, these figures show chip prices are propping up Chi
 
 Third, China has made "expanding imports" and "trade balance" official policy goals for next year. With domestic demand weak, Beijing is not abandoning its manufacturing-led model, and concrete import measures will take shape at the Two Sessions in March 2027. Korean consumer and intermediate-goods exporters have until then to prepare.`,
   },
+
+
+  "41072455-c876-4b8f-8767-0d9c6926009a": {
+    title: "China Reopens Property Bonds: 76.6B Yuan for Housing",
+    summary:
+      "On 11 December 2026, China's three exchanges allowed property developers to use corporate bond proceeds for housing construction and acquisitions, ending an eight-year restriction. Four major state-backed developers have already lined up 76.6 billion yuan.",
+    body: `A funding channel in China's property market that had been largely closed for nearly eight years has reopened. On the evening of 11 December 2026, the Shanghai, Shenzhen, and Beijing stock exchanges simultaneously issued a notice on corporate bond issuance by real estate enterprises, and Hong Kong-listed Chinese property stocks rallied on 14 December as domestic financial media reported the move.
+
+## 11 December Night: The Door Reopens
+
+The Shanghai Stock Exchange document (Shangzhengfa [2026] No. 114) took effect immediately upon release. The core change is straightforward: housing developers may now use proceeds from corporate bonds not only to refinance existing debt, but also to build and acquire residential housing projects. Since 2018, public corporate bonds issued by Chinese developers had effectively been limited to debt rollovers, and funds raised by large state-owned enterprises over the past two years mostly went toward replacing high-cost debt with cheaper debt. The new notice widens eligible uses to active project sites (based on the 2026-12-11 joint exchange notice and 2026-12-14 Newsis and Financial News reports citing HKET, Wen Wei Po, and Hong Kong Economic Journal).
+
+However, strict conditions apply to new issuance:
+
+- Issuers must disclose six metrics as of the latest year-end: net assets, share of projects in Tier-1 and Tier-2 cities, asset-liability ratio excluding contract liabilities, share of non-standard debt in interest-bearing debt, net profit attributable to parent shareholders, and cash-to-short-term-debt ratio.
+- Proceeds may be used only for: (1) construction and acquisition of residential projects, (2) repayment of interest-bearing debt tied to residential projects, (3) working capital replenishment (capped at 20% of total proceeds), and (4) other uses recognized by the CSRC and exchanges.
+- Bonds with maturities over 3 years must include installment repayment terms, leaving no more than 50% unpaid at maturity.
+- Projects must hold all four required permits (State-owned Land Use Certificate, Construction Land Planning Permit, Construction Project Planning Permit, and Construction Commencement Permit), and the city's housing inventory absorption period must be within a reasonable range. Proceeds cannot exceed the project's funding gap and cannot be used to pay land transfer fees.
+
+Approval criteria have shifted from corporate creditworthiness to whether individual projects are viable, putting large state-owned developers with clean balance sheets and core-city projects first in line ahead of cash-strapped private builders.
+
+## 76.6 Billion Yuan Already Lined Up Across Four Firms
+
+Capital had already begun moving before the rules were published:
+
+- China Merchants Shekou (招商蛇口): 16.6 billion yuan approved, with 12.01 billion yuan (120.1 hundred million yuan, 72.3% of the quota) already issued across three tranches.
+- China Resources Land (華潤置地): 20 billion yuan CSRC registration completed, with 11.5 billion yuan for maturing debt repayment and 8.5 billion yuan for housing projects in Beijing, Shanghai, Hangzhou, and other core cities.
+- Poly Developments (保利發展): 20 billion yuan bond plan approved by its board on 25 November, with maturities within 10 years.
+- China Overseas Land & Investment (中海): applied to register 20 billion yuan in public corporate bonds.
+
+Together, the four firms total 76.6 billion yuan (766 hundred million yuan). Of the 56.6 billion yuan filed by CR Land, China Merchants, and COLI, 23.35 billion yuan (41.3%) is allocated directly to 21 projects across 8 cities including Beijing, Shanghai, and Hangzhou: 8.5 billion yuan at CR Land (9 projects in 7 cities), 5.55 billion yuan at China Merchants (7 projects in 4 cities), and 9.3 billion yuan at COLI (5 projects in 3 cities) (Securities Times 2026-12-11, CRIC Research, and CR Group announcements).
+
+## 14 December Market Reaction
+
+On the morning of 14 December, mainland property stocks in Hong Kong rose across the board: Ronshine China +13.64%, Sunac China +6.06%, Country Garden +3.70%, Longfor +3% to 5%, Vanke +2.90%, and Shenzhen Investment surged over 29% intraday. The Shanghai Composite closed up 0.10% at 3,632.59, while the PBOC set the yuan midpoint at 6.7057 per US dollar (+0.046%, or 1 yuan = 197.92 won).
+
+Morgan Stanley noted that reopening funding channels will ease liquidity pressure but will not offset slower asset turnover or declining development investment, adding that large state-owned firms will benefit most as industry consolidation accelerates. Stocks rallied on renewed financing access rather than stronger home sales.
+
+## What This Means for Readers
+
+Restarting construction in China implies potential demand for steel, copper, aluminum, and cement, which matters for Korean steel, chemical, and machinery exports. Still, opening the lending window does not guarantee home sales. Actual starts and sales should be checked on 15 December at 10:30 KST when the National Bureau of Statistics releases November industrial output, retail sales, fixed-asset investment, and 70-city home prices (in October, new home prices rose in 14 cities, fell in 49, and were flat in 7; existing home prices rose in 7 and fell in 58). Chasing Hong Kong property stocks after a policy-driven spike carries risk, while 197.92 won per yuan serves as a reference rate for direct China purchases and travel budgets.`,
+  },
+
+  "b645e0a8-bead-4427-bec4-5dac31f17245": {
+    title: "4 Shower Filters for 9,900 Won on Coupang vs 14,900 on Kurly",
+    summary:
+      "A 4-pack of Daelim Bath D-Clean replacement shower filters costs 9,900 won (2,475 won each) with free shipping on Coupang, saving 8,000 won including shipping compared to Market Kurly. Compatibility is strictly limited to D-Clean showerheads.",
+    body: `Shower filters are consumables that need replacing roughly every two months, yet the exact same 4-pack of Daelim Bath D-Clean refill filters varies by over 5,000 won across stores. These terms were checked directly on the Coupang product page on 14 December 2026.
+
+## 1. Coupang 9,900 Won vs Market Kurly 14,900 Won
+
+As of 19:55 KST on 14 December 2026, the Coupang listing for Daelim Bath D-Clean water-pressure boosting refill filters (4-pack) is **9,900 won**, or **2,475 won** per filter. Shipping is free, with Wow delivery arriving before 7:00 AM on Tuesday, 15 December. The listing shows 1,846 cumulative reviews and "700+ bought in the past month."
+
+By comparison, the same 4-pack checked on Market Kurly on 13 December 2026 was 14,900 won (list price 17,900 won). Adding Kurly's 3,000 won shipping fee (free over 40,000 won) brings a 4-pack-only order to 17,900 won, making Coupang **8,000 won** cheaper delivered.
+
+Bundle pricing on Coupang: 4-pack 9,900 won, 8-pack 19,800 won, 12-pack 29,700 won, and 16-pack 36,300 won (saving 3,300 won more, dropping unit cost from 2,475 won to 2,269 won).
+
+## 2. Size and Compatibility — Check This First
+
+Listed specs are 110mm length, 19mm diameter, ABS body, with sediment and water-softening filtration. Crucially, this filter fits **only D-Clean showerheads**. It does not fit other brands, and "D-Clean Multi-Filter Antibacterial Plus" is a separate product. This deal only makes sense if you already use a D-Clean showerhead.
+
+At a roughly 2-month replacement cycle, one 4-pack covers about 8 months—around 1,200 won per month at 2,475 won per filter.
+
+## 3. Signs It Is Time to Replace
+
+Noticeably weaker water pressure usually means a clogged filter. Removing it often reveals brown or yellow discoloration from rust and dissolved iron in the pipes. Leaving a clogged filter in place reduces flow and affects water quality on the skin.
+
+Compared with buying a whole new showerhead kit (30,000 to 50,000 won range), replacing just the filter at 9,900 won is far cheaper as long as your showerhead itself is intact.
+
+## What This Means for You
+
+If you already own a D-Clean showerhead, stocking an 8-month supply for 9,900 won cuts both cost and repeat shipping hassle. If you use another brand, verify your showerhead model first. Links in this post are Coupang Partners affiliate links, meaning a small commission supports this site at no extra cost to you.
+
+A quick spec comparison is also posted on YouTube Shorts: https://youtube.com/shorts/029k4YQEQ8Y.
+
+This post is part of Coupang Partners activities and receives a commission accordingly.
+
+[Verification Date & Sources]
+- Checked: 14 December 2026, 19:55 KST
+- Source: Coupang product page (https://link.coupang.com/a/jtrnvVn6Rg, item 6653422880 - 15253434811) — 4-pack 9,900 won (2,475 won each), 1,846 reviews, 15 Dec early-morning delivery, 110mm x 19mm ABS, 8-pack 19,800 / 12-pack 29,700 / 16-pack 36,300 won
+- Comparison: Market Kurly same 4-pack 14,900 won (list 17,900 won, 3,000 won shipping / free over 40,000 won), checked 13 December 2026`,
+  },
+
+  "5641c83f-d5df-43db-9c42-42cbb03992b4": {
+    title: "Philips GC026 Lint Remover 9,810 Won: Coupang Coupon",
+    summary:
+      "Checked on 14 December 2026, the Philips GC-026 fabric shaver drops from 11,900 won to 9,810 won on Coupang when applying the 2,090 won coupon. Avoid using it on loose knits, linen, or embroidery.",
+    body: `Pulling winter knits and coats out of storage often reveals heavy pilling around the elbows and underarms. Rather than buying new clothes, a budget fabric shaver under 10,000 won can clean them up. Here are the verified Coupang pricing terms.
+
+## 1. Verified Coupang Checkout Terms (14 December 2026)
+
+Checked directly at 19:50 KST on 14 December 2026, the Philips Fabric Shaver (model GC-026, blue) is priced as follows:
+
+- Listed original price 25,000 won → sale price **11,900 won** (60% off shown on page).
+- Clicking "Claim Coupon" at the top applies a **2,090 won coupon**, bringing checkout to **9,810 won**.
+- Wow members get free delivery before 7:00 AM on Tuesday, 15 December 2026, plus free returns.
+- Cumulative reviews stand at **43,181**, with "20,000+ bought in the past month" displayed.
+
+Compared with generic models under 10,000 won, the main difference is the blade and upkeep: it uses triple cutting blades spinning at 8,800 RPM, has a detachable lint container, and runs on 2 AA batteries with no charging cable needed.
+
+## 2. Two Things to Know Before Buying
+
+First, **this is a reliable entry-level option, not magic.** Heavy pilling on old sweaters requires multiple light passes; pressing hard can stretch the fabric.
+
+Second, **do not use it on loose weaves or embroidery.** Linen, lace, thin summer knits, and embroidered sweatshirts can snag on the blades and tear. Lay garments flat on a desk and glide gently without pressing down.
+
+## 3. Check the Coupon Step Before Paying
+
+Discount rates on this item change frequently. Before paying, check (1) the listed price, (2) whether the coupon is active, and (3) Wow delivery status. Without the coupon, checkout is 11,900 won; with it, 9,810 won—a 2,090 won difference on the same item.
+
+## What This Means for You
+
+If cleaning five or six winter sweaters lets you wear them another season instead of buying a new 30,000 to 60,000 won knit, under 10,000 won pays for itself quickly. If your wardrobe rarely pills, you can skip it. Purchases via this link earn this site a small Coupang Partners commission at no extra cost to you.
+
+This post is part of Coupang Partners activities and receives a commission accordingly.
+
+[Verification Date & Sources]
+- Checked: 14 December 2026, 19:50 KST
+- Source: Coupang product page (https://link.coupang.com/a/jtrflVG94S, item 4947594003 - 6529631478) — list 25,000 won, sale 11,900 won, 9,810 won with 2,090 won coupon, 43,181 reviews, 15 Dec early-morning delivery, triple blade / AA battery / 8,800 RPM, listed release March 2014`,
+  },
+
+  "fa178945-c2da-4a6a-a6e0-0f7c8de686ef": {
+    title: "China Warns of AI Data Center Bubble: Xi's Remarks",
+    summary:
+      "Chinese leaders have warned against disorderly AI data center overinvestment and potential US AI investment pullbacks, citing idle local facilities. Tech indexes lost $1.7 trillion from June to November 2026 ahead of 15 December data.",
+    body: `Chinese leaders are simultaneously warning of a potential drop in US AI investment and overbuilding in domestic data centers, according to Yonhap News on 14 December 2026 citing a 13 December Bloomberg report. Coming from one side of the global AI boom, the shift in official tone itself is a market signal.
+
+## 1. A Shift in Tone Over Ten Months
+
+The turning point was President Xi Jinping's October 2026 inspection of Inner Mongolia, where national computing infrastructure projects are underway. Xi warned against "disorderly development," pointing to situations where "everyone rushes in at once and eventually rushes out together."
+In the same month, PBOC Governor Pan Gongsheng noted that AI firms in "some countries" rely on high-risk borrowing and shadow banking, while Premier Li Qiang warned that excessive capital concentration could create systemic global economic risk. People's Daily urged curbing bubbles and overinvestment, and Study Times wrote that building data centers is easy, while the real challenge is putting them to practical use.
+
+## 2. China's AI Infrastructure in Numbers
+
+- About one-third of China's data center investment is funded by government money (Rhodium Group), with idle capacity concentrated in facilities built by local government financing vehicles using lower-end chips.
+- Fitch Ratings warned of rising vacancy risks as local government-backed entities build data centers before securing tenant demand.
+- From June to November 2026, firms in three major Chinese tech-heavy stock indexes lost $1.7 trillion in market value.
+- Amid weak consumption and AI spending exceeding revenue growth, Tencent posted two consecutive quarters of negative free cash flow (FCF) for the first time in years.
+- Still, China's total AI infrastructure buildout is roughly 15–20% the size of the US, and relies more on internal cash, equity issuance, and bank loans, making its financing structure simpler.
+
+## 3. Where It Touches South Korea
+
+China's AI capex trajectory directly affects Korean earnings. Slower server orders from Chinese cloud firms can cool demand for HBM, server DRAM, optical modules, and power equipment. Conversely, weeding out low-grade facilities in favor of advanced hardware concentrates orders among larger players.
+Markets were mixed on 14 December: the Shanghai Composite rose 0.10% to 3,632.59 and the Shenzhen Component added 0.60% to 10,748.88, while the STAR 50 fell 1.10% as autos and power equipment gained and chips and software slid. The PBOC yuan midpoint firmed by 0.0031 yuan to 6.7057 per dollar (+0.05%).
+
+## 4. What to Watch Next
+
+On 15 December, China's National Bureau of Statistics releases November industrial production, retail sales, and fixed-asset investment. After October retail sales grew just 0.4%, the focus is on domestic demand recovery and AI/data center investment figures.
+
+## What This Means for Readers
+
+Reading China's AI warnings as either "China is flush with cash" or "China is about to collapse" misses the point. Beijing is trying to filter out speculative capacity without verified demand and steer capital toward high-utilization infrastructure. For investors watching AI chip and equipment names, tracking Chinese cloud capex guidance and utilization rates matters; for workers, competition among generative AI tools on price and performance looks set to stay intense.
+
+[Verification Date & Sources]
+- Checked: 14 December 2026
+- Sources: Yonhap News (2026-12-14, citing Bloomberg 2026-12-13), NewsPim & Aju Business Daily (2026-12-14 China market close: Shanghai 3,632.59 +0.10%, Shenzhen 10,748.88 +0.60%, ChiNext 2,322.64 +0.25%, STAR 50 1,333.12 -1.10%, PBOC midpoint 6.7057), Hong Kong Han Times (2026-12-14: October retail sales 0.4%, 15 December November data release)`,
+  },
+
+  "c440c3e3-029b-4cb9-8ae0-63131666e90d": {
+    title: "UGREEN 160W GaN Charger: AliExpress vs 78,900 Won in Korea",
+    summary:
+      "UGREEN's 160W 4-port GaN charger (X763, KR plug) lists at 62,461 won on AliExpress and drops to around 33.33 USD (44,000 won range) with stacked codes, versus 78,900 won locally. Check final cart pricing and KC certification details.",
+    body: `The UGREEN 160W 4-port GaN charger (model X763, Korean KR plug), popular with MacBook Pro and multi-device users, is discounted on UGREEN's official AliExpress store. Here is how it compares with the lowest Korean domestic prices.
+
+## 1. AliExpress vs Korean Price (Checked 14 December 2026)
+
+Checked at 12:35 KST on 14 December 2026 on AliExpress Ugreen Official Store (98.6% positive feedback, 3,000+ sold, 4.9 rating across 360 reviews):
+The KR GaN 160W option lists an original price of 75,994 won and a current page price of 62,461 won for new users (with a 4,076 won off over 4,090 won banner). Stacking an AliExpress promo code (HGKI04, $4 off), seller auto-discount ($4), store coupon (BKNHAN, $3), and coin discounts reported by Ppomppu users on 13 December brings effective checkout down to roughly $33.33 (mid-44,000 won range). Standard free shipping estimates delivery between 19 and 28 December.
+
+On the same day, Enuri (updated 14 December 2026), Danawa, and Pricestory showed the lowest Korean retail price at **78,900 won** (free shipping) via Ugreen Shop, Gmarket, and Auction—a level unchanged for three months. When codes apply cleanly, AliExpress saves roughly 34,000 won (about 43%).
+
+## 2. Specs, KC Certification, and Plug Notes
+
+It features 3 USB-C ports and 1 USB-A port for up to 160W total output (single-port max PD 3.1 140W), supporting PPS, QC 4.0, AFC, and SCP. Using GaN tech, it measures 107×70×33mm with a grounded plug.
+Selecting the KR GaN 160W option provides a Korean 220V plug, and the spec page lists Korea KC conformity number R-R-ugL-X763. Note that no cable is included by default (select KR 2M 240W Cable separately if needed for 100W+ charging), purchase is limited to 1 per person, and Korean official local warranty does not cover direct imports.
+
+## What This Means for You
+
+If you need fast delivery tomorrow and local warranty, paying 78,900 won domestically is simpler. If you can wait 7–10 days for a grounded 160W multi-charger in the 40,000–50,000 won range, AliExpress offers clear savings. Since promo codes can run out and AliExpress's Merry Winter Sale begins on 15 December, verify that the final checkout total drops below 50,000 won before paying.
+
+[Verification Date & Sources]
+- Checked: 14 December 2026
+- Sources: AliExpress Ugreen Official Store page (2026-12-14), Enuri (updated 2026-12-14), Danawa & Pricestory (2026-12-13), Ppomppu AliPpomppu (2026-12-13)`,
+  },
+
+  "e7cf7857-af35-43b1-bd91-4f652d3441b6": {
+    title: "China Travel eSIM vs Roaming: KakaoTalk & Google (2026)",
+    summary:
+      "With Korea–China air passengers hitting a record 19.03 million in Jan–Nov 2026, choosing a Hong Kong or Singapore-routed eSIM (17,000 won for 4 days unlimited) beats carrier roaming (25,000–39,000 won) while keeping KakaoTalk and Google working.",
+    body: `According to Korea's Ministry of Land, Infrastructure and Transport on 14 December 2026, passengers on Korea–China routes reached a record 19.03 million from January to November—up 23.3% year-on-year and on track to pass 20 million for the year. Yet many travelers still find KakaoTalk and Google Maps blocked right after landing.
+
+## 1. The Rule for Using KakaoTalk and Google: Offshore Routing
+
+Because of mainland China's firewall, hotel/airport Wi-Fi and local mainland SIM cards (+86 numbers) block KakaoTalk, Naver, Google Maps, YouTube, and Instagram. To use your usual apps without a separate VPN app, data must route outside mainland China.
+Korean carrier roaming (SKT, KT, LG U+) routes through Korea, so apps work immediately. Travel eSIMs and SIMs must explicitly say "Hong Kong routed," "Singapore routed," "roaming network," or "No VPN Necessary." Note that Hong Kong-routed lines may restrict TikTok and AI apps like ChatGPT or Claude—pick Singapore or Japan routing if you need those. Also turn off Wi-Fi in hotels and cafes, as connecting puts you back behind the local firewall.
+
+## 2. 4-Day and 6-Day Price Comparison: eSIM vs Carrier Roaming
+
+Comparing major eSIM sellers and Korean carriers as of November 2026:
+For eSIMs (USIMSA pricing), 4 days (3 nights) unlimited is 17,000 won, or 1GB/day is 6,200 won; 6 days (5 nights) unlimited is 24,700 won, or 1GB/day is 9,000 won (throttled to 384kbps after daily cap).
+Carrier roaming runs 20,000–39,000 won: KT China/Japan budget roaming is 25,000 won for 5 days (3GB + 30 min voice); SKT baro is 29,000 won (3GB) or 39,000 won (8GB) for 30 days (14,500 won for 3GB on Youth 0 plans aged 34 or under); LG U+ Asia Roaming Pass is 39,000 won for 7GB up to 30 days. On a standard 4-day trip, an unlimited eSIM (17,000 won) saves 8,000 won over KT (25,000 won) and 12,000 won over SKT (29,000 won), though SKT youth discounts or short business trips needing Korean voice calls can favor roaming.
+
+## 3. Setup and Korean SMS Verification Tips
+
+Travel eSIMs are mostly data-only, but you can still receive Korean bank/card SMS codes: set "Cellular Data" to the China eSIM and keep your Korean SIM as the default for "Voice & SMS," with **Data Roaming turned OFF** on the Korean line (receiving SMS is free). Install the eSIM QR code on Wi-Fi at home before departure, then turn on Data Roaming only on the eSIM after landing.
+
+## What This Means for You
+
+For a 3–6 day independent trip, a Hong Kong or Singapore-routed eSIM (1–2GB/day or unlimited) balances price and convenience best. For parents traveling alone, short business trips needing voice calls, or SKT users under 34, carrier roaming is easier. Either way, finish setup at home before leaving so Amap and Alipay/WeChat Pay work the moment you land.
+
+[Verification Date & Sources]
+- Checked: 14 December 2026
+- Sources: MOLIT Aviation Portal (2026-12-14, 19.03M passengers Jan–Nov), SKT/KT/LG U+ official roaming rates & major eSIM pricing (November 2026)`,
+  },
+
+  "7ef53732-0bb5-46b3-8855-38aec3dfd143": {
+    title: "China Online Arrival Card Guide: Watch Out for Paid Scams",
+    summary:
+      "China's National Immigration Administration has rolled out online Arrival Card submission free of charge since 20 November 2025. Visa-free Korean travelers still must submit it, and any site asking for payment is a scam.",
+    body: `If you are flying to China for tourism or business, paper arrival cards filled out with a borrowed pen on the plane are no longer the only way. China's National Immigration Administration (NIA) implemented online Arrival Card submission nationwide on 20 November 2025. Completing it before departure and saving the QR code can significantly cut airport immigration wait times.
+
+## 1. Official Channels and 4-Step Process (0 Won Fee)
+
+Submit your form only through the official NIA website (https://s.nia.gov.cn/ArrivalCardFillingPC/), the "NIA 12367" app, or official mini-programs inside WeChat and Alipay.
+The steps are simple: (1) Select your preferred language including Korean; (2) Enter passport details, flight number, China stay address (hotel name and address), and contact info; (3) Review and sign electronically; (4) Save the generated QR code image to your phone or email it to yourself to present with your passport at immigration.
+If you miss doing it before takeoff, you will not be denied entry—you can scan an on-site QR code, use kiosks at the airport, or still fill out a paper arrival card.
+
+## 2. "A Payment Screen Means 100% Scam" — Fake Site Warning
+
+Right after the online system launched, fake agency websites mimicking the official portal began targeting travelers. On 2 December 2025, the Korean Embassy in China issued a safety notice warning of overseas illegal sites posing as China's arrival card portal to extort fees.
+The official NIA online arrival card is 100% free. If a page at the top of search ads asks for a credit card number or service fee, close it immediately and verify the domain ends in .gov.cn.
+
+## 3. Do Visa-Free Travelers Need It? 7 Exemptions
+
+Many assume visa-free entry means skipping the arrival card, but ordinary Korean individual travelers (including short-term visa-free visitors) must submit one. The NIA lists only 7 exemptions:
+(1) Foreign Permanent Resident ID holders; (2) Non-Chinese Hong Kong/Macau residents holding Mainland Travel Permits; (3) Group visa or group visa-free tour travelers; (4) Direct 24-hour transit passengers staying within the restricted area; (5) Cruise passengers entering and leaving on the same vessel; (6) Registered automated fast-track travelers; (7) Foreign crew on international flights or vessels.
+
+## What This Means for You
+
+Most Korean tourists and business travelers enter individually under visa-free rules and need the arrival card. To avoid paid scam sites while rushing at the airport, bookmark s.nia.gov.cn, fill it out while packing at home, and screenshot the QR code so you can clear immigration smoothly even if airport Wi-Fi or roaming is slow.
+
+[Verification Date & Sources]
+- Checked: 13 December 2026
+- Sources: China NIA official notice, Consulate General of China in Gwangju (2025-11-28), Embassy of the Republic of Korea in China consular news (2025-12-02), Shanghai Municipal Government portal`,
+  },
+
+  "b7426596-880b-4cf8-b718-11ad5552a823": {
+    title: "CATL Ships First Sodium-Ion ESS: 20-Year Lifespan",
+    summary:
+      "On 10 December 2026, CATL began batch shipments of its sodium-ion energy storage system to a 100MW/400MWh demonstration project in Hebei. Rated at 15,000 cycles (20 years), it pairs with LFP cells as a hedge against lithium price swings.",
+    body: `Chinese battery giant CATL has begun mass-producing and shipping sodium-ion battery energy storage systems (ESS). On 10 December 2026, the company announced that its sodium-ion ESS rolled off the line in batches, entering full-station delivery ahead of grid connection—moving lithium-free storage from lab demos to commercial delivery.
+
+■ Where It Is Deployed
+The first shipment went to the 100MW/400MWh "Zhihong" standalone storage demonstration project in Renqiu, Hebei, owned by Cangzhou Financial Holdings. The site uses a hybrid setup mixing LFP and sodium-ion batteries within the same system, using CATL's identical form-factor modules so cells can be swapped based on project needs.
+
+■ Specs in Numbers
+CATL highlighted three figures: up to 15,000 charge-discharge cycles, up to 20 years of system life at one cycle per day, and stable performance in extreme heat and cold. This year, CATL resolved moisture control in hard-carbon anodes and internal gas generation to stabilize mass production. It unveiled its "Tener Sodium" ESS on 22 June and signed a 3-year, 60GWh sodium battery supply deal with HyperStrong in April.
+
+■ Why Sodium Now
+Sodium is abundant worldwide, avoiding single-country lithium supply bottlenecks while offering lower raw-material costs, strong cold-weather output, and safety advantages. Its lower energy density—meaning less energy per unit weight—suits stationary ESS sites with ample space better than weight-sensitive EVs, acting as an insurance policy when lithium prices swing.
+
+■ What This Means for Readers
+ESS stores solar and wind power and increasingly backs up data center electricity demand. Lower storage costs affect renewable generation costs and industrial power rates. While Korean battery makers have expanded LFP lines for ESS, sodium-ion could set a new cost benchmark—though it remains at the demonstration stage and requires a larger physical footprint per unit of capacity.
+
+Verified: 13 December 2026. Sources: CATL (2026-12-10), CNEVPost (2026-12-10), China Securities Journal (2026-12-10), SCMP (2026-12-11), BusinessPost (2026-12-11).`,
+  },
+
+  "9a043737-d481-42ca-8856-1e1a1f1871ed": {
+    title: "Baseus BH1 NC LITE: 36,812 Won vs 37,910 Won Local",
+    summary:
+      "At 36,812 won on AliExpress Choice versus 37,910 won on Gmarket (a 1,098 won gap), buying the Baseus BH1 NC LITE single unit overseas makes little sense. Only bundling with $4 codes or picking the 31,400 won seller beats local.",
+    body: `## Year-End Sale Finale: Checking Actual Checkout Prices
+
+AliExpress's December Year-End Sale wraps up at 23:59 on 13 December 2026. We compared the popular budget wireless headphones **Baseus BH1 NC LITE** across ko.aliexpress.com and Korean shopping sites as of the afternoon of 13 December.
+
+While morning price-tracker PriceGap showed 28,650 won, opening the live AliExpress Choice page at 12:35 KST on 13 December showed both black and white options at **36,812 won** (23,134 won off the 59,946 won list price, free shipping, limit 1 per person)—a typical example of prices shifting by stock and hourly promos.
+
+## Local Price (37,910 Won) vs Other AliExpress Sellers
+
+Checking the same model on Korean Gmarket on 13 December 2026 showed a **coupon price of 37,910 won** (free shipping, shipping 14 Dec, arriving 15 Dec)—only **1,098 won** more than the AliExpress Choice page (36,812 won).
+
+- **AliExpress Choice default**: 36,812 won (ends 12/13 23:59, free shipping)
+- **AliExpress related seller Alttuel Mart**: 31,400 won (free shipping, arriving 18–24 Dec, 784 sold, 4.7 rating)
+- **Higher-tier Baseus BH1 NC (45dB ANC, LDAC)**: 31,736 won on AliExpress (27,108 won after discount, 2,000+ sold)
+- **Gmarket Korea**: 37,910 won (free shipping, KC certified R-R-B6s-A0203E)
+
+Specs for BH1 NC LITE: Bluetooth 6.0, 40mm drivers, up to 80 hours playback (ANC off), 600mAh battery, ~242g over-ear design.
+
+## Should You Buy Now?
+
+At 36,812 won alone, **there is little reason to wait for overseas shipping** when local Gmarket is 37,910 won with 2-day delivery and easy returns.
+
+To come out ahead on AliExpress, either switch to the **31,400 won Alttuel Mart listing** or the cheaper, higher-spec **BH1 NC (high-20,000 to low-30,000 won range)**, or bundle items to **$34 (~54,000 won)+** before 23:59 using promo codes KLPB04 or GONG04 ($4 off) or KakaoPay's 3,000 won instant discount over 60,000 won.
+
+- **Verified**: 13 December 2026, 12:35 KST on AliExpress (BASEUS Co.,Ltd. Store), Gmarket (4810547959), PriceGap 64-day history (2026-10-10 to 12-13: low 23,172 won / avg 29,637 won).`,
+  },
+
+  "a19d4f99-3fc8-4579-9735-7f563a4305a8": {
+    title: "AliExpress Tracking Stuck? UNI-PASS 4-Step Guide (2026)",
+    summary:
+      "AliExpress shipping spans four stages, and Korean customs UNI-PASS only shows parcels after arrival in Korea via the H B/L field. Remember the $150 duty-free line ($200 from the US) and the 1-year validity for newly issued PCCC codes in 2026.",
+    body: `Checking only the AliExpress app when a parcel seems stuck can be frustrating—the app says "Shipped," while Korean domestic couriers show nothing. That happens because AliExpress delivery runs across four separate stages, each tracked in a different place. Here is the step-by-step guide based on October 2026 AliExpress Help and Korea Customs Service guidance.
+
+■ Step 1: Paid, Not Yet Shipped
+No tracking number exists yet. Open [My Orders] → "Order Details" in the AliExpress app to check payment and processing. If you entered the wrong address, fix it here: recipient name, phone, and street details can be edited before shipment, but country, province, city, and postal code cannot—double-check the postal code before paying since customs matches it later.
+
+■ Step 2: In Transit from Overseas
+Once shipped, [My Orders] → "Track Order" shows the tracking number and "More" shows full history. At this stage, the AliExpress screen is most accurate; UNI-PASS will not show anything until the parcel reaches Korea and is declared to customs. Note that consolidated orders may get a new shared tracking number, so always use the latest number shown in the app.
+
+■ Step 3: Inside Korean Customs (UNI-PASS)
+Visit unipass.customs.go.kr, select "M B/L - H B/L" under Cargo Progress Information on the front page, leave the first box blank, enter your tracking number in the second **H B/L** box, and verify the query year (no login required; also available on the Korea Customs mobile app).
+Stages typically run: Arrival/Unloading → Warehousing (customs warehouse) → List Clearance or Import Declaration → Acceptance → Release. Clearance is complete only when **Release (반출)** appears. If it stalls at Warehousing for days, tap the express carrier name at the top of the screen for their contact or customs broker info.
+
+■ Step 4: Domestic Delivery
+After Release, track the newly issued domestic waybill number with the assigned Korean courier shown on AliExpress.
+
+■ The $150 Duty-Free Line and 2026 PCCC Rule
+Goods valued at $150 or less ($200 from the US) qualify for simplified list clearance without formal import declaration; $150–$2,000 requires simplified declaration, and over $2,000 requires general declaration. Excluded items (medicine, supplements, food/alcohol/tobacco, functional cosmetics, quarantine items) require formal import declaration even under $150, taking longer. Orders arriving from the same country on the same day can be combined for tax purposes.
+Check all imports under your name at ecos.customs.go.kr (identity verification required) to spot unauthorized PCCC use. From 2026, newly issued Personal Customs Clearance Codes (PCCC) carry a 1-year validity and must be renewed within 30 days before or after expiration.
+
+■ Troubleshooting Missing Results
+Check whether (1) it has arrived in Korea yet, (2) you used the H B/L field, (3) the year is right, or (4) it is arriving via Korea Post (check Postal Clearance Progress with the mail number). If you receive a message demanding tax or fees, verify it on the customs portal or call Korea Customs Support (125) before paying.
+
+■ What This Means for Readers
+During year-end shipping rushes, knowing whether your parcel is overseas, in customs, or with a domestic courier tells you immediately where to check—and when to open a refund dispute without wasting days waiting on seller replies.
+
+Verified: 13 December 2026. Sources: AliExpress Help Center, Korea Customs Service UNI-PASS & e-Commerce Clearance Portal guides, Notice on Express Cargo Import Clearance Articles 8–9, Customs Act Article 254-2.`,
+  },
+
+  "852c0ed7-baa4-47ff-941c-d5ac999b5ad5": {
+    title: "DeepSeek Eyes $250B IPO, China's AI Chip Bottleneck",
+    summary:
+      "DeepSeek is reportedly targeting a ~$250 billion Shanghai IPO in early 2027, tripling its valuation in three months. Yet Counterpoint Research notes China's AI bottleneck lies in 7nm foundry capacity and HBM manufacturing, lagging Nvidia by 2–3 years.",
+    body: `Chinese AI startup DeepSeek is reportedly preparing for a Shanghai stock market listing targeting a valuation near $250 billion. Yet semiconductor reports released the same week point to a deeper constraint: China's AI bottleneck is not capital, but advanced chip manufacturing.
+
+■ DeepSeek's $250B IPO Push and Surging AI Capex
+According to Reuters and SCMP reports on 10 December 2026, DeepSeek is sounding out a valuation of roughly $250 billion (around 330 trillion won) ahead of a planned Shanghai IPO filing in early February next year—nearly triple its 600 billion yuan (~$90 billion) valuation from October when it raised over 100 billion yuan.
+Spending is accelerating too: Rhodium Group and foreign media reported on 11 December that 13 listed Chinese AI firms doubled annual capex to ~932 billion yuan this year, with Alibaba committing at least 380 billion yuan through 2029. Heavy outlays have strained cash flow, turning combined free cash flow at Alibaba, Tencent, and Baidu from a 170 billion yuan surplus in 2025 to a 16 billion yuan deficit in H1 2026.
+
+■ 2–4 Months Behind in Models, 2–3 Years Behind in Fab Mass Production
+On 10 December 2026, Counterpoint Research (cited by ChosunBiz) assessed that while Chinese AI model developers have narrowed the gap with US leaders to 2–4 months, self-reliance in AI chips is held back by fabrication, yield, and packaging rather than design.
+Blocked from TSMC and EUV lithography tools by US export controls, SMIC faces 7nm capacity shortages extending into late 2028. In HBM, ChangXin Memory remains at HBM3 trial production—far behind Samsung Electronics and SK Hynix moving into 12- and 16-high HBM4—making it hard to match Nvidia's single-chip performance and cost within 2–3 years.
+
+■ Remote Compute Curbs Lift Black-Market Server Prices 30%
+Yonhap News (11 December 2026, citing WSJ and Bloomberg) noted that after the US added remote rental of advanced US chips at overseas data centers to licensing rules on 19 November, domestic black-market quotes for Nvidia B300 servers jumped ~30% from $2.1 million in May to $2.7 million in early December. DeepSeek has open-sourced its DeepInfer inference framework tuned for Huawei Ascend chips, though building massive domestic training clusters still takes time.
+
+■ What This Means for Readers
+Investors watching Korean semiconductor stocks or Chinese tech names should separate model-level catch-up from chip manufacturing reality: as long as HBM and leading-edge foundry bottlenecks persist, the strategic value of Korean and Taiwanese memory and packaging ecosystems stays intact, even as Chinese big tech optimizes software around Huawei chips.`,
+  },
+
+  "8752442d-9574-443d-a2f5-60b270e3c1b9": {
+    title: "UGREEN Qi2 Power Bank 63,300 vs 62,400 Won Official",
+    summary:
+      "UGREEN's MagFlow Qi2 25W 10,000mAh power bank is 63,300 won on AliExpress versus 62,400 won at UGREEN's Korean official store with KC certification. Unless stacked codes bring checkout to ~$31.30, buying locally is cheaper and faster.",
+    body: `AliExpress's Year-End Sale ends at 23:59 on 13 December. Checking one eye-catching deal over its final weekend leads to a clear conclusion: buying this power bank on AliExpress costs more than buying it from UGREEN's Korean official store at 62,400 won.
+
+■ AliExpress Terms (Checked 12 Dec 2026, 12:40 KST on ko.aliexpress.com)
+- Product: UGREEN MagFlow Qi2 25W PD 45W 10000mAh Power Bank
+- Price: 63,300 won (down 6,374 won from 69,674 won)
+- Extras: 4% off 2+, 6,000 won coupon banner over 50,000 won; ends 13 Dec 23:59
+- Delivery: Free shipping, arriving 28 Dec – 7 Jan
+- Seller: Ugreen Official Store (98.6% positive, 2.6M followers, 4.9 rating, 15 reviews, 225 sold, 33 left)
+- Specs: Qi2 25W wireless, USB-C PD 30W (45W max input), USB-A 45W, digital display, CE certified (2 reviews note bulky size)
+
+■ Korean Domestic Prices (Checked 12 Dec 2026)
+- UGREEN Korea Official Store (kr.ugreen.com): 62,400 won, free shipping, KC certified
+- Coupang: 69,250 won (Fallcent tracker on 12 Dec)
+- Gmarket / Enuri lowest: 72,900 won (updated 12 Dec)
+
+AliExpress at 63,300 won is 900 won pricier than Korea's official store and takes 2–3 weeks to arrive (28 Dec–7 Jan).
+
+■ When AliExpress Could Still Be Cheaper
+Ppomppu posts show stacking a $4 store coupon, $5 promo code (PTFM05), $4 seller discount, and $0.90 coins to reach ~$31.30 (~40,000 won range), though that is not guaranteed at checkout if codes run out.
+
+■ Flight Rules & Customs
+At 37Wh (10,000mAh at 3.7V), up to five under-100Wh power banks are allowed in carry-on—never checked baggage, and from 1 March 2025 they must stay on your person or seat pocket, not overhead bins, with terminals taped/bagged and no in-flight charging (MOLIT 13 Feb 2025 / IIAC 3 Mar 2025). Duty-free limit is $150.
+
+■ Summary
+Skip AliExpress at 63,300 won; the Korean official store is 900 won cheaper with KC certification and local warranty.`,
+  },
+
+  "9c8dd573-6e51-4a92-abe9-d4916fb316a8": {
+    title: "AliExpress Merry Winter Sale 15 Dec: $30 Lotte Visa Off",
+    summary:
+      "AliExpress runs its Merry Winter Sale from 15 to 18 December 2026 with tiered codes ($3–$41 off) and a $30 instant discount on $100+ overseas purchases paid with a Lotte Visa card.",
+    body: `Following its Year-End Sale, AliExpress is running a four-day "Merry Winter Sale" starting 15 December. Official promo details released on 11 December highlight both tiered coupon codes and a $30 instant Lotte Visa discount for overseas purchases.
+
+## 1. Schedule and Promo Codes
+
+The Merry Winter Sale runs from 00:00 KST on 15 December 2026 to 23:59 on 18 December 2026. Tiered codes (some exclusions apply):
+- $3 off $29+: KLBP03 (or GONB03)
+- $4 off $38+: KLBP04 (or GONB04)
+- $7 off $66+: KLBP07 (or GONB07)
+- $11 off $104+: KLBP11 (or GONB11)
+- $16 off $149+ (OPTW16) and $41 off $374+ tiers are also listed.
+
+## 2. Highlight: $30 Off with Lotte Visa
+
+For overseas direct-shipped items, paying with a Lotte Visa card on orders of $100 or more gives a **$30 instant discount**. On carts over $104, check the final checkout screen to see whether the $11 promo code stacks with the card discount.
+
+## 3. Buy Before 13 Dec or Wait Until 15 Dec?
+
+The 7–13 December Year-End Sale focuses on KakaoPay (3,000 won off 60,000+ won; 13,000 won off 160,000+ won), whereas the 15–18 December Merry Winter Sale favors $100+ carts with a Lotte Visa card ($30 off). If you hold a Lotte Visa and plan a ~$100 overseas purchase, waiting for 15 December makes sense; otherwise, lock in KakaoPay or limited-stock items before 13 December ends.
+
+Source: AliExpress official promo notice (11–12 Dec 2026, via Ppomppu AliPpomppu).`,
+  },
 };
