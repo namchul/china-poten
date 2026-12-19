@@ -50,25 +50,6 @@ export default function AdSlot({
     );
   }
 
-  return (
-    <aside
-      aria-label={LABEL[position]}
-      className={[
-        "flex w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-[#d7dbe1] bg-white/70 px-3 py-3 text-center dark:border-[#2b323b] dark:bg-[#151a1f]/60",
-        MIN_HEIGHT[position],
-        className,
-      ].join(" ")}
-    >
-      <span className="chip bg-[#eef1f7] text-[10px] tracking-wide text-[#8b95a3] dark:bg-[#1e2533] dark:text-[#8b95a3]">
-        AD
-      </span>
-      <p className="text-[11.5px] leading-5 text-[#9aa3af] dark:text-[#6b7683]">
-        광고·제휴 영역입니다.
-        <br className="hidden sm:block" />
-        <Link href="/about#contact" className="ml-1 font-semibold text-[#7a838f] hover:underline dark:text-[#9aa5b2]">
-          광고 문의
-        </Link>
-      </p>
-    </aside>
-  );
+  // 슬롯 ID가 아직 설정되지 않았으면 빈 AD 플레이스홀더를 그리지 않는다 (AdSense 심사 정책 준수).
+  return null;
 }

@@ -145,6 +145,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <section className="min-w-0">
         <SponsorBanner variant="wide" />
         <ChinaWeather data={weather} variant="strip" className="mt-3" />
+        {board === "all" && !q && page === 1 ? (
+          <section className="card mt-3 px-4 py-3.5 text-[12.5px] leading-6 text-[#3b434e] dark:text-[#c4ccd6]">
+            <h2 className="text-[13.5px] font-extrabold text-[#1a1f27] dark:text-[#e8ebef]">
+              차이나포텐 핵심 정보 가이드 · 여행·직구·증시 실전 체크
+            </h2>
+            <p className="mt-1 text-[#5f6873] dark:text-[#9aa5b2]">
+              한국인 여행자·직구 셀러·투자자를 위해 2026년 최신 무비자 입국 규정, 알리페이·위챗페이 수수료 절약법,
+              1688·알리익스프레스 유니패스 통관 조회, 중국 증시·환율 동향을 출처와 수치 중심으로 정리해 나눕니다.
+            </p>
+          </section>
+        ) : null}
         <AdSlot position="top" className="mt-3" />
 
         <div className="card mt-3 overflow-hidden">
